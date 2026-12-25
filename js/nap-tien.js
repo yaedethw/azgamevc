@@ -4,8 +4,10 @@ const PAY_INFO = {
   bankCode: '970422', // mã VietQR của MB Bank
   bankAcc: '7727082009',
   bankOwner: 'TRAN VAN HUY',
-  walletAcc: '',     // số điện thoại MoMo / ZaloPay
-  walletOwner: ''    // tên chủ ví
+  walletName: 'ZaloPay',
+  walletCode: '971101', // mã VietQR của ZaloPay
+  walletAcc: '0971347178',
+  walletOwner: 'TRAN VAN HUY'
 };
 // Khuyến mãi nạp: từ mốc tiền -> % cộng thêm
 const BONUS = [[2000000, 15], [1000000, 10], [500000, 5]];
@@ -31,6 +33,7 @@ function render() {
   $('bankName').textContent = PAY_INFO.bankName || 'Đang cập nhật';
   $('bankAcc').textContent = PAY_INFO.bankAcc || 'Đang cập nhật';
   $('bankOwner').textContent = PAY_INFO.bankOwner || 'Đang cập nhật';
+  $('walletName').textContent = PAY_INFO.walletName || 'Đang cập nhật';
   $('walletAcc').textContent = PAY_INFO.walletAcc || 'Đang cập nhật';
   $('walletOwner').textContent = PAY_INFO.walletOwner || 'Đang cập nhật';
   const shown = method === 'card' ? Number($('cardValue').value) : amount;
@@ -46,6 +49,16 @@ function render() {
       '&addInfo=' + encodeURIComponent(info) +
       '&accountName=' + encodeURIComponent(PAY_INFO.bankOwner);
     if (qr.dataset.src !== src) { qr.dataset.src = src; qr.src = src; }
+  }
+  // QR ví ZaloPay cũng tự đổi theo số tiền + nội dung chuyển khoản.
+  const walletQr = $('walletQr');
+  if (walletQr) {
+    const info = u ? 'AZGAMEVC ' + u.toUpperCase() : 'AZGAMEVC';
+    const src = 'https://img.vietqr.io/image/' + PAY_INFO.walletCode + '-' + PAY_INFO.walletAcc +
+      '-compact2.png?amount=' + encodeURIComponent(shown) +
+      '&addInfo=' + encodeURIComponent(info) +
+      '&accountName=' + encodeURIComponent(PAY_INFO.walletOwner);
+    if (walletQr.dataset.src !== src) { walletQr.dataset.src = src; walletQr.src = src; }
   }
   const pct = bonusPct(shown);
   $('bonusLine').textContent = pct
@@ -99,6 +112,13 @@ $('napSubmit').onclick = async () => {
     if (req.serial.length < 10 || req.pin.length < 10) return toast('Nhập đúng số seri và mã thẻ giúp shop nhé.');
   } else {
     req.content = $('payContent').textContent.trim();
+    if (method === 'wallet') {
+      req.wallet = PAY_INFO.walletName;
+      req.walletAcc = PAY_INFO.walletAcc;
+    } else if (method === 'bank') {
+      req.bank = PAY_INFO.bankName;
+      req.bankAcc = PAY_INFO.bankAcc;
+    }
   }
   const btn = $('napSubmit'); btn.disabled = true; btn.textContent = 'ĐANG GỬI YÊU CẦU...';
   try {
