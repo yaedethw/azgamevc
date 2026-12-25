@@ -400,3 +400,14 @@ body.vang-kim .admin-box button,body.vang-kim .file-label{background:linear-grad
 /* Bìa 100 acc Reg Billow Thiên Tướng Độ Ách: ảnh Alice gửi 25/12/2026 */
 .acc-banner.b-reg-billow,body.vang-kim .acc-banner.b-reg-billow{background:linear-gradient(180deg,rgba(40,24,4,0) 42%,rgba(40,24,4,.78) 100%),url("../images/bia-reg-billow.jpg") center 38%/cover no-repeat;justify-content:flex-end;padding:14px 12px 15px}
 .acc-banner.b-reg-billow b{font-size:16px;letter-spacing:.4px;text-shadow:0 2px 8px rgba(0,0,0,.9),0 2px 0 rgba(0,0,0,.4)}
+/* Nút liên hệ nổi: Facebook, TikTok, Zalo (25/12/2026) */
+.social-float{position:fixed;right:22px;bottom:22px;z-index:60;display:flex;flex-direction:column;align-items:center;gap:12px}
+.social-btn{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900;text-decoration:none;box-shadow:0 12px 26px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.35);border:2px solid rgba(255,255,255,.72);transition:transform .18s ease,filter .18s ease}
+.social-btn:hover{transform:translateY(-3px) scale(1.04);filter:brightness(1.08)}
+.social-btn:focus-visible{outline:3px solid #f5c542;outline-offset:3px}
+.social-btn svg{width:31px;height:31px;fill:currentColor;filter:drop-shadow(0 2px 3px rgba(0,0,0,.28))}
+.social-facebook{background:linear-gradient(145deg,#2d8cff,#0866ff 58%,#064fc4);box-shadow:0 12px 26px rgba(8,102,255,.42),inset 0 1px 0 rgba(255,255,255,.4)}
+.social-tiktok{background:radial-gradient(circle at 30% 24%,rgba(37,244,238,.9),transparent 34%),radial-gradient(circle at 74% 78%,rgba(254,44,85,.95),transparent 38%),#111;box-shadow:0 12px 26px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.35)}
+.social-zalo{width:62px;height:62px;background:linear-gradient(145deg,#1492ff,#0068ff 62%,#0057d9);font-size:16px;box-shadow:0 12px 26px rgba(0,104,255,.45),inset 0 1px 0 rgba(255,255,255,.4)}
+@media(max-width:560px){.social-float{right:14px;bottom:14px;gap:10px}.social-btn{width:52px;height:52px}.social-btn svg{width:28px;height:28px}.social-zalo{width:56px;height:56px;font-size:15px}}
+
