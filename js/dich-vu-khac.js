@@ -17,7 +17,7 @@
     b.addEventListener('click', function () { pick(b.dataset.service); });
   });
   // Tách 2 bảng: ấn Chung sức chỉ hiện bảng Chung sức, ấn Cày thuê chỉ hiện bảng Cày thuê.
-  var formIds = ['dat-dich-vu', 'dat-cay-thue'];
+  var formIds = ['dat-dich-vu', 'dat-cay-thue', 'dat-buff-hot'];
   function showForm(target, scroll) {
     formIds.forEach(function (id) {
       var el = document.getElementById(id);
@@ -34,7 +34,7 @@
         showForm('', false);
         var toast = document.getElementById('toast');
         if (toast) {
-          toast.textContent = 'Buff độ hot bạn nhắn Zalo để đặt nhé.';
+          toast.textContent = 'Bạn chọn dịch vụ để đặt nhé.';
           toast.hidden = false;
           setTimeout(function () { toast.hidden = true; }, 3200);
         }
@@ -42,13 +42,14 @@
       }
       showForm(target, true);
       try {
-        history.replaceState(null, '', target === 'dat-cay-thue' ? '#cay-thue' : '#chung-suc');
+        history.replaceState(null, '', target === 'dat-cay-thue' ? '#cay-thue' : (target === 'dat-buff-hot' ? '#buff-hot' : '#chung-suc'));
       } catch (e) {}
     });
   });
   // Vào từ trang chủ (#chung-suc / #cay-thue) thì hiện đúng bảng đó, còn lại ẩn cả hai.
   var hash = (location.hash || '').replace('#', '');
   if (hash === 'cay-thue' || hash === 'dat-cay-thue') showForm('dat-cay-thue', false);
+  else if (hash === 'buff-hot' || hash === 'dat-buff-hot') showForm('dat-buff-hot', false);
   else if (hash === 'chung-suc' || hash === 'dat-dich-vu') showForm('dat-dich-vu', false);
   else showForm('', false);
 
@@ -180,6 +181,83 @@
     }).finally(function () {
       btn.disabled = false;
       btn.textContent = 'GỬI YÊU CẦU CÀY THUÊ';
+    });
+  });
+})();
+
+
+// Buff độ hot AZGAMEVC: 1.000đ = 3.000 độ hot, điền tên tài khoản, tự tính tiền.
+(function () {
+  var hotInp = document.getElementById('bhHot');
+  if (!hotInp) return;
+  var priceBox = document.getElementById('bhPrice');
+  var msg = document.getElementById('bhMsg');
+  var copyBox = document.getElementById('bhCopy');
+  var chooseBox = document.getElementById('bhChoose');
+
+  function fmt(n) { return n.toLocaleString('vi-VN') + 'đ'; }
+  function fmtHot(n) { return n.toLocaleString('vi-VN'); }
+  function hot() { return parseInt(hotInp.value, 10) || 0; }
+  // Làm tròn lên theo gói 3.000 độ: 3.000 độ = 1.000đ.
+  function packs() { return hot() > 0 ? Math.ceil(hot() / 3000) : 0; }
+  function total() { return packs() * 1000; }
+  function updatePrice() {
+    var h = hot();
+    chooseBox.querySelectorAll('button').forEach(function (b) {
+      b.classList.toggle('active', parseInt(b.dataset.hot, 10) === h);
+    });
+    priceBox.textContent = h > 0
+      ? 'Tổng tiền: ' + fmtHot(packs() * 3000) + ' độ hot × 1.000đ/3.000 độ = ' + fmt(total())
+      : 'Tổng tiền: nhập số độ hot để xem giá (3.000 độ = 1.000đ)';
+  }
+  hotInp.addEventListener('input', updatePrice);
+  chooseBox.querySelectorAll('button').forEach(function (b) {
+    b.addEventListener('click', function () { hotInp.value = b.dataset.hot; updatePrice(); });
+  });
+  updatePrice();
+
+  function showMsg(text, ok) {
+    msg.hidden = false;
+    msg.textContent = text;
+    msg.className = 'svc-msg' + (ok ? ' ok' : ' err');
+  }
+
+  document.getElementById('bhSubmit').addEventListener('click', function () {
+    var h = hot();
+    var account = document.getElementById('bhAccount').value.trim();
+    if (!h || h < 1) { showMsg('Phần 1: bạn chọn số độ hot muốn buff nhé (3.000 độ = 1.000đ).', false); return; }
+    if (!account) { showMsg('Phần 2: bạn điền tên tài khoản nhé.', false); return; }
+
+    var realHot = packs() * 3000, money = total();
+    var text = 'BUFF ĐỘ HOT AZGAMEVC\nSố độ hot: ' + fmtHot(realHot) +
+      '\nGiá: 1.000đ/3.000 độ — Tổng: ' + fmt(money) +
+      '\nTên tài khoản: ' + account;
+
+    function fallback(why) {
+      copyBox.hidden = false;
+      copyBox.value = text;
+      copyBox.select();
+      showMsg(why + ' Bạn copy nội dung dưới đây gửi Zalo cho admin nhé.', false);
+    }
+
+    var user = window.azUser;
+    if (!user) { fallback('Bạn chưa đăng nhập nên yêu cầu chưa gửi lên hệ thống được.'); return; }
+    var btn = this;
+    btn.disabled = true;
+    btn.textContent = 'ĐANG GỬI...';
+    azDb.ref('serviceRequests/' + user.uid).push({
+      service: 'Buff độ hot', hotAmount: realHot, pricePer3000: 1000, totalPrice: money,
+      gameAccount: account,
+      username: (window.azProfile && window.azProfile.username) || user.email || '',
+      status: 'pending', createdAt: Date.now()
+    }).then(function () {
+      copyBox.hidden = true;
+      showMsg('✅ Đã gửi yêu cầu buff ' + fmtHot(realHot) + ' độ hot (' + fmt(money) + ') rồi! Admin buff cho bạn sớm nhất.', true);
+    }).catch(function () {
+      fallback('Hệ thống chưa nhận được yêu cầu (kiểm tra đã dán Rules mới trong Firebase chưa).');
+    }).finally(function () {
+      btn.disabled = false;
+      btn.textContent = 'GỬI YÊU CẦU BUFF ĐỘ HOT';
     });
   });
 })();
