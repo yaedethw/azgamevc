@@ -1,4 +1,4 @@
-// Admin nạp acc túi mù: vlcmreg1k001..100, mật khẩu 10 ký tự ngẫu nhiên (chữ, số, ký tự).
+// Admin nạp acc túi mù: vlcmreg1k001..1000, mật khẩu 10 ký tự ngẫu nhiên (chữ, số, ký tự).
 // Chỉ tài khoản admin mới ghi được (Firebase Rules chặn phía server).
 const ADMIN_EMAIL='trhuyvan270809@gmail.com';
 const state=document.getElementById('adminState'),btn=document.getElementById('btnImport'),
@@ -19,7 +19,7 @@ btn.onclick=async()=>{
  try{
   const status=(await azDb.ref('tuiMu1kStatus').once('value')).val()||{};
   const updates={},rows=[];let added=0,skipped=0;
-  for(let i=1;i<=100;i++){
+  for(let i=1;i<=1000;i++){
    const n=String(i).padStart(3,'0'),bag='K'+n;
    if(status[bag]){skipped++;continue;}
    const account='vlcmreg1k'+n,password=randPass();
@@ -27,7 +27,12 @@ btn.onclick=async()=>{
    updates['tuiMu1kStatus/'+bag]={sold:false};
    rows.push(bag+' | '+account+' | '+password);added++;
   }
-  if(added)await azDb.ref().update(updates);
+  const keys=Object.keys(updates);
+  for(let s=0;s<keys.length;s+=200){
+   const batch={};keys.slice(s,s+200).forEach(k=>batch[k]=updates[k]);
+   await azDb.ref().update(batch);
+   msg.textContent='Đang nạp... '+Math.min(s+200,keys.length)+'/'+keys.length+' mục';
+  }
   list.value=rows.join('\n');
   msg.textContent='✅ Đã nạp '+added+' acc vào túi mù 1K'+(skipped?', bỏ qua '+skipped+' túi đã có acc/đã bán':'')+'. Tải danh sách về lưu lại nhé!';
   dl.hidden=!rows.length;
@@ -35,7 +40,7 @@ btn.onclick=async()=>{
   console.error(err);
   msg.textContent='⚠️ Nạp chưa được: kiểm tra đã dán Rules mới trong Firebase chưa nhé.';
  }
- btn.disabled=false;btn.textContent='NẠP 100 ACC VÀO TÚI MÙ 1K';
+ btn.disabled=false;btn.textContent='NẠP 1000 ACC VÀO TÚI MÙ 1K';
 };
 dl.onclick=()=>{
  const a=document.createElement('a');
