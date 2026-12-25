@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hồ sơ — AZGAMEVC</title>
+<meta name="description" content="Hồ sơ tài khoản AZGAMEVC: tên đại diện, Gmail, số điện thoại và đổi mật khẩu.">
+<link rel="stylesheet" href="css/style.css?v=34">
+<link rel="stylesheet" href="css/ho-so.css?v=1">
+</head>
+<body class="vang-kim">
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="logo" href="index.html"><span class="logo-badge">AZ</span><span class="logo-text">AZGAME<em>VC</em><small>SHOP ACC GIÁ RẺ · GIAO TỰ ĐỘNG</small></span></a>
+    <nav class="nav">
+      <a href="index.html"><i>🏠</i>TRANG CHỦ</a>
+      <a href="lich-su-giao-dich.html"><i>🎮</i>LỊCH SỬ MUA</a>
+      <a href="dich-vu-khac.html"><i>🧩</i>DỊCH VỤ KHÁC</a>
+      <a class="active" href="ho-so.html"><i>👤</i>HỒ SƠ</a>
+      <a href="nap-tien.html"><i>💳</i>NẠP TIỀN</a>
+      <a href="lich-su-giao-dich.html"><i>💲</i>DÒNG TIỀN</a>
+      <a href="#"><i>📰</i>TIN TỨC</a>
+    </nav>
+    <a class="guest" href="dang-nhap.html"><span class="avatar">👤</span><span><b>Khách</b><small>0 đ</small></span></a>
+  </div>
+</header>
+
+<main class="wrap profile-wrap">
+  <p class="breadcrumb"><a href="index.html">Trang chủ</a> <span>›</span> Hồ sơ</p>
+  <div class="profile-head">
+    <div>
+      <p class="eyebrow">👤 TÀI KHOẢN AZGAMEVC</p>
+      <h1>HỒ SƠ <span>CỦA BẠN</span></h1>
+      <p>Chỉnh tên đại diện, số điện thoại và mật khẩu. Gmail đăng nhập được giữ cố định để bảo vệ tài khoản.</p>
+    </div>
+    <div class="profile-balance"><small>SỐ DƯ HIỆN TẠI</small><b id="profileBalance">0đ</b><span id="profileBalanceName">Đang tải tài khoản…</span></div>
+  </div>
+
+  <section class="profile-login" id="profileLogin" hidden>
+    <div class="profile-login-icon">👤</div>
+    <h2>Bạn chưa đăng nhập</h2>
+    <p>Đăng nhập để xem và chỉnh hồ sơ, số dư, lịch sử mua acc của bạn nhé.</p>
+    <a class="btn-view profile-login-btn" href="dang-nhap.html">ĐĂNG NHẬP NGAY</a>
+    <p class="profile-login-sub">Chưa có tài khoản? <a href="dang-nhap.html?tab=register">Đăng ký ngay</a></p>
+  </section>
+
+  <section class="profile-grid" id="profileGrid" hidden>
+    <aside class="profile-side">
+      <div class="profile-avatar" id="profileAvatar">A</div>
+      <h2 id="profileDisplayName">AZGAMEVC</h2>
+      <p class="profile-username" id="profileUsername">@username</p>
+      <span class="profile-role" id="profileRole">Thành viên AZGAMEVC</span>
+
+      <div class="profile-summary">
+        <div><small>Số dư</small><b id="sideBalance">0đ</b></div>
+        <div><small>Ngày tạo</small><b id="sideCreated">—</b></div>
+      </div>
+
+      <nav class="profile-menu" aria-label="Menu hồ sơ">
+        <a class="active" href="#thong-tin"><span>👤</span>Thông tin cá nhân</a>
+        <a href="#doi-mat-khau"><span>🔐</span>Đổi mật khẩu</a>
+        <a href="lich-su-giao-dich.html"><span>🎮</span>Lịch sử mua</a>
+        <a href="nap-tien.html"><span>💳</span>Nạp tiền</a>
+      </nav>
+      <p class="profile-side-note">🔒 Thông tin của bạn chỉ hiện trong tài khoản của bạn.</p>
+    </aside>
+
+    <div class="profile-main">
+      <form class="profile-card" id="profileForm" novalidate>
+        <div class="profile-card-head">
+          <span class="profile-card-icon">👤</span>
+          <div><h2 id="thong-tin">Thông tin cá nhân</h2><p>Tên đại diện sẽ hiện trên thanh trên của web.</p></div>
+        </div>
+
+        <label class="profile-field"><span>Tên đại diện</span>
+          <div class="profile-input"><i>✨</i><input id="displayName" type="text" autocomplete="name" maxlength="40" placeholder="Ví dụ: Thắng VT"></div>
+          <small class="profile-error" id="displayNameError"></small>
+        </label>
+
+        <div class="profile-field-grid">
+          <label class="profile-field"><span>Tên đăng nhập</span>
+            <div class="profile-input locked"><i>👤</i><input id="username" type="text" readonly><em>🔒</em></div>
+            <small class="profile-hint">Tên đăng nhập không đổi được.</small>
+          </label>
+          <label class="profile-field"><span>Số điện thoại</span>
+            <div class="profile-input"><i>📱</i><input id="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="15" placeholder="Ví dụ: 0971 347 178"></div>
+            <small class="profile-error" id="phoneError"></small>
+          </label>
+        </div>
+
+        <label class="profile-field"><span>Gmail đăng nhập <b class="profile-verified" id="emailVerified" hidden>✓ Đã xác minh</b></span>
+          <div class="profile-input locked"><i>✉️</i><input id="email" type="email" readonly><em>🔒</em></div>
+          <small class="profile-hint">Gmail dùng để đăng nhập và lấy lại mật khẩu. Muốn đổi Gmail, bạn nhắn Zalo để admin hỗ trợ nhé.</small>
+        </label>
+
+        <div class="profile-actions">
+          <button class="profile-save" type="submit" id="saveProfileBtn">LƯU THAY ĐỔI</button>
+          <span class="profile-msg" id="profileMsg" role="status"></span>
+        </div>
+      </form>
+
+      <form class="profile-card" id="passwordForm" novalidate>
+        <div class="profile-card-head">
+          <span class="profile-card-icon">🔐</span>
+          <div><h2 id="doi-mat-khau">Đổi mật khẩu</h2><p>Nhập mật khẩu hiện tại để xác nhận chính chủ.</p></div>
+        </div>
+
+        <label class="profile-field"><span>Mật khẩu hiện tại</span>
+          <div class="profile-input"><i>🔒</i><input id="currentPassword" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu hiện tại"><button class="profile-eye" type="button" data-eye="currentPassword" aria-label="Hiện mật khẩu">👁️</button></div>
+          <small class="profile-error" id="currentPasswordError"></small>
+        </label>
+
+        <div class="profile-field-grid">
+          <label class="profile-field"><span>Mật khẩu mới</span>
+            <div class="profile-input"><i>🔐</i><input id="newPassword" type="password" autocomplete="new-password" placeholder="Từ 6 ký tự"><button class="profile-eye" type="button" data-eye="newPassword" aria-label="Hiện mật khẩu mới">👁️</button></div>
+            <small class="profile-error" id="newPasswordError"></small>
+          </label>
+          <label class="profile-field"><span>Nhập lại mật khẩu mới</span>
+            <div class="profile-input"><i>✅</i><input id="newPassword2" type="password" autocomplete="new-password" placeholder="Nhập lại mật khẩu mới"></div>
+            <small class="profile-error" id="newPassword2Error"></small>
+          </label>
+        </div>
+
+        <div class="profile-actions">
+          <button class="profile-save" type="submit" id="changePasswordBtn">ĐỔI MẬT KHẨU</button>
+          <span class="profile-msg" id="passwordMsg" role="status"></span>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <p class="profile-loading" id="profileLoading">Đang tải hồ sơ của bạn…</p>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div><b class="foot-logo">AZGAME<em>VC</em></b><p>Shop acc game giá rẻ, giao tự động, bảo hành uy tín.</p></div>
+    <div><b>Danh mục</b><a href="acc-rank.html">Acc Log Vip</a><a href="tui-mu.html">Túi Mù 49k</a><a href="tui-mu-1k.html">Túi Mù 1k SS-SSS</a><a href="reg-lien-quan.html">Reg Liên Quân</a><a href="dich-vu-khac.html">Dịch vụ khác</a></div>
+    <div><b>Hỗ trợ</b><a href="#">Hướng dẫn mua acc</a><a href="nap-tien.html">Hướng dẫn nạp tiền</a><a href="#">Chính sách bảo hành</a></div>
+    <div><b>Liên hệ</b><p>Zalo hỗ trợ 24/7<br>AZGAMEVC</p></div>
+  </div>
+  <p class="copy">© 2026 AZGAMEVC</p>
+</footer>
+
+<nav class="social-float" aria-label="Liên hệ AZGAMEVC">
+  <a class="social-btn social-facebook" href="https://www.facebook.com/profile.php?id=61594327412021" target="_blank" rel="noopener" aria-label="Facebook AZGAMEVC" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5Z"/></svg></a>
+  <a class="social-btn social-tiktok" href="https://www.tiktok.com/@vlcm2009" target="_blank" rel="noopener" aria-label="TikTok @vlcm2009" title="TikTok @vlcm2009"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 3c.4 2 1.7 3.4 3.9 3.7v3c-1.5 0-2.8-.5-3.9-1.3v6.3c0 3.5-2.3 5.8-5.5 5.8A5.4 5.4 0 0 1 5.5 15c0-3.1 2.5-5.5 5.8-5.3v3.1c-1.5-.3-2.8.7-2.8 2.2 0 1.3 1 2.3 2.3 2.3 1.5 0 2.7-1.1 2.7-3V3h3.1Z"/></svg></a>
+  <a class="social-btn social-zalo" href="#" aria-label="Chat Zalo" title="Zalo">Zalo</a>
+</nav>
+<div class="toast" id="toast" hidden></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="js/firebase.js?v=35"></script>
+<script src="js/ho-so.js?v=1"></script>
+</body>
+</html>
