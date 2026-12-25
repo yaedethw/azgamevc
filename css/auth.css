@@ -42,3 +42,45 @@
 .auth-secure{text-align:center;color:var(--muted);font-size:13.5px;border-top:1px solid var(--line);padding-top:18px;margin-top:24px}
 @media(max-width:1020px){.auth-wrap{grid-template-columns:1fr;gap:34px}.auth-art{display:none}}
 @media(max-width:560px){.auth-wrap{padding-top:30px}.auth-intro h1{font-size:38px}.auth-benefits,.field-grid{grid-template-columns:1fr}.auth-card{padding:12px 20px 22px}.auth-row{align-items:flex-start;flex-direction:column}}
+
+/* v33 — Nhân vật tràn khung (mẫu 2, nhân vật mới) */
+body{overflow-x:hidden}
+.auth-wrap{grid-template-columns:1.02fr .98fr;gap:64px;padding-top:46px;padding-bottom:58px}
+.auth-visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.auth-character{padding:16px 10px}
+.auth-character-frame{position:relative;height:min(650px,calc(100vh - 176px));min-height:560px;border:3px solid #f5c542;border-radius:30px;background:radial-gradient(circle at 70% 28%,rgba(255,55,95,.34),transparent 42%),linear-gradient(145deg,#241806,#4a2d08);box-shadow:0 28px 64px rgba(0,0,0,.52),inset 0 0 0 1px rgba(255,244,214,.18);overflow:visible}
+.auth-character-frame::before{content:"";position:absolute;inset:14px;z-index:3;border:1.5px solid rgba(245,197,66,.62);border-radius:22px;pointer-events:none}
+.auth-character-frame::after{content:"";position:absolute;inset:auto 0 0;height:34%;z-index:2;border-radius:0 0 27px 27px;background:linear-gradient(transparent,rgba(20,8,18,.42));pointer-events:none}
+.auth-character-img{position:absolute;z-index:1;width:109%;height:105%;left:-7%;top:-4%;object-fit:cover;object-position:58% center;border-radius:28px;box-shadow:0 24px 52px rgba(0,0,0,.5);transform:rotate(-.35deg);animation:auth-character-float 5.5s ease-in-out infinite}
+@keyframes auth-character-float{0%,100%{transform:rotate(-.35deg) translateY(0)}50%{transform:rotate(-.35deg) translateY(-7px)}}
+.auth-badge{position:absolute;z-index:5;padding:9px 24px;border:1.5px solid rgba(245,197,66,.9);border-radius:999px;color:#fff;font-size:16px;font-weight:900;letter-spacing:.4px;line-height:1;box-shadow:0 12px 26px rgba(0,0,0,.42)}
+.auth-badge-ss{left:-26px;top:34px;background:linear-gradient(90deg,#e62117,#ff315f)}
+.auth-badge-sss{right:-26px;top:34px;background:linear-gradient(90deg,#8b3dff,#c026d3)}
+.auth-badge-acc{left:-20px;bottom:38px;background:rgba(38,28,10,.96);color:#fff4d6}
+.auth-badge-price{right:-20px;bottom:38px;background:linear-gradient(90deg,#e62117,#ff315f)}
+.auth-spark{position:absolute;z-index:5;color:#f5c542;font-size:30px;line-height:1;text-shadow:0 0 16px rgba(245,197,66,.85),0 4px 10px rgba(0,0,0,.45)}
+.auth-spark-1{left:-13px;bottom:112px}
+.auth-spark-2{right:-11px;top:112px}
+.auth-card{align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+@media(max-width:1020px){
+  .auth-wrap{grid-template-columns:1fr;gap:42px}
+  .auth-character{width:min(680px,100%);margin:0 auto}
+  .auth-character-frame{height:540px;min-height:0}
+  .auth-card{width:min(680px,100%);margin:0 auto}
+}
+@media(max-width:560px){
+  .auth-wrap{gap:38px;padding-top:34px;padding-bottom:44px}
+  .auth-character{padding:10px 4px}
+  .auth-character-frame{height:430px;border-radius:24px}
+  .auth-character-frame::before{inset:10px;border-radius:18px}
+  .auth-character-img{width:112%;height:104%;left:-6%;top:-3%;border-radius:22px}
+  .auth-badge{padding:7px 15px;font-size:13px}
+  .auth-badge-ss{left:-8px;top:24px}
+  .auth-badge-sss{right:-8px;top:24px}
+  .auth-badge-acc{left:-6px;bottom:24px}
+  .auth-badge-price{right:-6px;bottom:24px}
+  .auth-spark{font-size:23px}
+  .auth-spark-1{left:-5px;bottom:82px}
+  .auth-spark-2{right:-4px;top:82px}
+}
+@media(prefers-reduced-motion:reduce){.auth-character-img{animation:none}}
