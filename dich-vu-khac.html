@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Dịch Vụ Khác: Chung Sức, Cày Thuê, Buff Độ Hot — AZGAMEVC</title>
 <meta name="description" content="Dịch vụ Liên Quân tại AZGAMEVC: chung sức nhập mã nhận quà, cày thuê rank/tướng, buff độ hot hồ sơ — uy tín, nhanh, hỗ trợ 24/7.">
-<link rel="stylesheet" href="css/style.css?v=28">
+<link rel="stylesheet" href="css/style.css?v=29">
 </head>
 <body class="vang-kim">
 <header class="topbar">
@@ -37,7 +37,7 @@
           <li><span>Chung sức 1 rương</span><b>Liên hệ báo giá</b></li>
           <li><span>Chung sức full rương</span><b>Liên hệ báo giá</b></li>
         </ul>
-        <button class="btn-view svc-order" data-service="Chung sức">ĐẶT DỊCH VỤ</button>
+        <button class="btn-view svc-order" data-service="Chung sức" data-target="dat-dich-vu">ĐẶT DỊCH VỤ</button>
       </div>
     </article>
 
@@ -65,12 +65,12 @@
           <li><span>Buff 1.000 độ hot</span><b>Liên hệ báo giá</b></li>
           <li><span>Buff theo yêu cầu</span><b>Liên hệ báo giá</b></li>
         </ul>
-        <button class="btn-view svc-order" data-service="Buff độ hot">ĐẶT DỊCH VỤ</button>
+        <button class="btn-view svc-order" data-service="Buff độ hot" data-target="">ĐẶT DỊCH VỤ</button>
       </div>
     </article>
   </section>
 
-  <section class="svc-form-box" id="dat-dich-vu">
+  <section class="svc-form-box" id="dat-dich-vu" hidden>
     <h3>🎁 CHUNG SỨC — NHẬP MÃ NHẬN QUÀ</h3>
     <p>Chỉ 3 phần: chọn gói, điền tên, điền mã rồi ấn GỬI YÊU CẦU.</p>
     <label class="svc-step">Phần 1: Chọn gói</label>
@@ -85,7 +85,7 @@
     <textarea class="svc-copy" id="svcCopy" rows="6" readonly hidden></textarea>
   </section>
 
-  <section class="svc-form-box" id="dat-cay-thue">
+  <section class="svc-form-box" id="dat-cay-thue" hidden>
     <h3>⚔️ CÀY THUÊ — ĐẶT CÀY RANK</h3>
     <p>Chỉ 4 phần: chọn rank hiện tại, số sao cần cày, tài khoản, mật khẩu rồi ấn GỬI YÊU CẦU. Giá tự tính: dưới Cao Thủ 5.000đ/sao · Cao Thủ 10.000đ/sao · Chiến Thần 20.000đ/sao · Thách Đấu liên hệ Fanpage/Zalo.</p>
     <label class="svc-step">Phần 1: Chọn mức rank hiện tại
@@ -141,6 +141,6 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script src="js/firebase.js"></script>
-<script src="js/dich-vu-khac.js?v=4"></script>
+<script src="js/dich-vu-khac.js?v=5"></script>
 </body>
 </html>
