@@ -55,7 +55,7 @@ async function buy(id){
    <p>Túi <b>#${id}</b> giá <b>${fmt(PRICE)}</b>, số dư của bạn là <b>${fmt(balance)}</b>.</p>
    <p>Nạp thêm tiền rồi quay lại mua nhé.</p>
    <div class="buy-actions"><button class="btn-cancel" data-close>Đóng</button>
-   <button class="btn-confirm" onclick="location.href='index.html#nap-tien'">NẠP TIỀN</button></div>`);
+   <button class="btn-confirm" onclick="location.href='nap-tien.html'">NẠP TIỀN</button></div>`);
   return;
  }
  openModal(`<h3>🎁 Mua túi #${id}?</h3>
