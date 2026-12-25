@@ -83,7 +83,7 @@
     azDb.ref('serviceRequests/' + user.uid).push({
       service: selected, gameName: name, code: code,
       username: (window.azProfile && window.azProfile.username) || user.email || '',
-      status: 'pending', createdAt: Date.now()
+      status: 'received', createdAt: Date.now()
     }).then(function () {
       copyBox.hidden = true;
       showMsg('✅ Đã gửi yêu cầu ' + selected + ' rồi! Admin làm cho bạn sớm nhất.', true);
@@ -172,7 +172,7 @@
       pricePerStar: per, totalPrice: total,
       gameAccount: account, gamePassword: password,
       username: (window.azProfile && window.azProfile.username) || user.email || '',
-      status: 'pending', createdAt: Date.now()
+      status: 'received', createdAt: Date.now()
     }).then(function () {
       copyBox.hidden = true;
       showMsg('✅ Đã gửi yêu cầu cày thuê ' + s + ' sao (' + fmt(total) + ') rồi! Admin cày cho bạn sớm nhất.', true);
@@ -249,7 +249,7 @@
       service: 'Buff độ hot', hotAmount: realHot, pricePer3000: 1000, totalPrice: money,
       gameAccount: account,
       username: (window.azProfile && window.azProfile.username) || user.email || '',
-      status: 'pending', createdAt: Date.now()
+      status: 'received', createdAt: Date.now()
     }).then(function () {
       copyBox.hidden = true;
       showMsg('✅ Đã gửi yêu cầu buff ' + fmtHot(realHot) + ' độ hot (' + fmt(money) + ') rồi! Admin buff cho bạn sớm nhất.', true);
