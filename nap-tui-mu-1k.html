@@ -9,9 +9,12 @@
 <style>
 .admin-box{max-width:760px;margin:40px auto;background:#fff;border-radius:20px;padding:28px;box-shadow:0 10px 34px rgba(30,20,80,.12)}
 .admin-box textarea{width:100%;height:260px;font-family:monospace;font-size:14px;padding:12px;border:1px solid #ddd;border-radius:12px;box-sizing:border-box}
-.admin-box button{border:0;border-radius:12px;padding:13px 20px;font-size:16px;font-weight:800;cursor:pointer;margin:8px 8px 0 0}
+.admin-box button,.file-label{border:0;border-radius:12px;padding:13px 20px;font-size:16px;font-weight:800;cursor:pointer;margin:8px 8px 0 0;display:inline-block}
 #btnImport{background:linear-gradient(90deg,#f97316,#e11d48);color:#fff}
+#btnImport:disabled{opacity:.45;cursor:not-allowed}
 #btnDownload{background:#4f46e5;color:#fff}
+.file-label{background:#111827;color:#fff}
+#fileInfo{font-weight:700}
 </style>
 </head>
 <body>
@@ -19,18 +22,22 @@
  <div class="admin-box">
   <h2>🎁 Nạp acc Túi Mù 1K SS-SSS (Admin)</h2>
   <p id="adminState">Đang kiểm tra đăng nhập...</p>
-  <p>Tạo 1000 tài khoản <b>vlcmreg1k001 → vlcmreg1k1000</b>, mật khẩu 10 ký tự ngẫu nhiên (chữ, số, ký tự),
-     nạp vào 1000 túi K001–K1000. Túi đã bán hoặc đã có acc sẽ bỏ qua, không ghi đè.</p>
-  <button id="btnImport" disabled>NẠP 1000 ACC VÀO TÚI MÙ 1K</button>
-  <button id="btnDownload" hidden>TẢI DANH SÁCH TK/MK (.txt)</button>
+  <p>Chọn file <b>1000-acc-viet-hoa.txt</b> hoặc dán toàn bộ nội dung file vào ô dưới.
+     Mỗi dòng đúng dạng <b>tài khoản | mật khẩu</b>. Dòng 1 nạp vào <b>K001</b>, dòng 2 vào <b>K002</b>, … dòng 1000 vào <b>K1000</b>.
+     Túi chưa bán sẽ nạp đúng acc trong file; túi đã bán không ghi đè.</p>
+  <label class="file-label" for="credFile">📄 CHỌN FILE .TXT</label>
+  <input id="credFile" type="file" accept=".txt,text/plain" hidden>
+  <p id="fileInfo">Chưa chọn/dán file. Cần đúng 1000 dòng.</p>
+  <textarea id="credList" placeholder="Dán 1000 dòng vào đây, mỗi dòng: tài khoản | mật khẩu"></textarea>
+  <button id="btnImport" disabled>NẠP ĐÚNG 1000 ACC TRONG FILE</button>
+  <button id="btnDownload" hidden>TẢI DANH SÁCH K001–K1000 (.txt)</button>
   <p id="importMsg"></p>
-  <textarea id="credList" readonly placeholder="Danh sách tài khoản | mật khẩu hiện ở đây sau khi nạp..."></textarea>
  </div>
 </main>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script src="js/firebase.js"></script>
-<script src="js/nap-tui-mu-1k.js?v=15"></script>
+<script src="js/nap-tui-mu-1k.js?v=16"></script>
 </body>
 </html>
