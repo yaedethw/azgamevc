@@ -188,3 +188,11 @@ body.vang-kim{--ink:#fff4d6;--muted:#d6be8c;background:linear-gradient(140deg,#1
 .vang-kim .foot a,.vang-kim .foot p{color:#d6be8c}
 .vang-kim .copy{border-top-color:rgba(245,197,66,.25)}
 .vang-kim .toast{background:#2c2210;border:1px solid rgba(245,197,66,.5);color:#fff4d6}
+
+/* Hero mẫu 3: nhân vật khung vòm vàng tràn hai bên (Alice chốt) */
+.vang-kim .hero-art{height:auto;display:flex;align-items:center;justify-content:center}
+.vang-kim .hero-vom{display:block;width:100%;max-width:660px;height:auto;filter:drop-shadow(0 22px 34px rgba(0,0,0,.45));animation:hero-vom-float 5s ease-in-out infinite}
+@keyframes hero-vom-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@media(max-width:1020px){.vang-kim .hero-art{max-width:660px;width:100%;margin:0 auto}}
+@media(max-width:560px){.vang-kim .hero-art{height:auto}.vang-kim .hero-vom{max-width:100%}}
+@media(prefers-reduced-motion:reduce){.vang-kim .hero-vom{animation:none}}
