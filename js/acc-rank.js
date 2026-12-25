@@ -46,7 +46,7 @@ function render(){
  const list=ACCS.filter(a=>(activeRank==='all'||a.rank===activeRank)&&
   (!q||(a.id+' '+a.title+' '+a.meta.replace(/<br>/g,' ')).toLowerCase().includes(q)));
  grid.innerHTML=list.map(a=>`<article class="acc-card">
-  <div class="acc-banner ${a.cls}"><span class="e">${a.emoji}</span><b>${a.banner}</b></div>
+  <div class="acc-banner rank-cover"><img src="images/acc-rank/${a.id.toLowerCase()}.jpg" alt="Bìa ${a.title}" loading="lazy"></div>
   <div class="acc-body"><h3>#${a.id} · ${a.title}</h3><p class="acc-meta">${a.meta}</p>
   <div class="acc-foot"><span class="price"><s>${fmt(a.old)}</s>${fmt(a.price)}</span>
   <button class="btn-buy" data-buy="${a.id}">MUA NGAY</button></div></div></article>`).join('');
