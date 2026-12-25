@@ -29,21 +29,35 @@ const ACCS=Array.from({length:89},(_,i)=>{
  const base=heroes*1800+skins*2600+(r.name==='Thách Đấu'?420000:r.name==='Cao Thủ'?190000:r.name==='Tinh Anh'?70000:0);
  const price=Math.round(base/10000)*10000-1000;
  const old=Math.round(price*1.55/10000)*10000-1000;
+ // Thông tin đẹp/xấu cố định theo acc (không dùng rnd để không xê dịch thông số/bìa đã ghép)
+ const info=((i*37+heroes)%10<6)?'dep':'xau';
  return{
   id:'RK'+String(i+1).padStart(3,'0'),rank:r.name,emoji:r.emoji,banner:r.banner,cls:r.cls,
+  heroes,skins,sss,ss,splus:s,info,
   title:'Acc '+r.name+' - '+heroes+' Tướng · '+skins+' Skin',
-  meta:'Rank: '+r.name+star+' · Tướng: '+heroes+' · Skin: '+skins+'<br>SSS x'+sss+' · SS x'+ss+' · S x'+s+' · Ngọc '+ngoc+'<br>Trắng thông tin · Bảo hành 100%',
+  meta:'Rank: '+r.name+star+' · Tướng: '+heroes+' · Skin: '+skins+'<br>SSS x'+sss+' · SS x'+ss+' · S+ x'+s+' · Ngọc '+ngoc+'<br>'+(info==='dep'?'✨ Thông tin đẹp':'⚠️ Thông tin xấu')+' · Bảo hành 100%',
   price,old
  };
 });
 const grid=document.getElementById('rankGrid'),empty=document.getElementById('emptyMsg'),
- search=document.getElementById('searchInput'),toast=document.getElementById('toast');
+ search=document.getElementById('searchInput'),toast=document.getElementById('toast'),
+ priceFilter=document.getElementById('priceFilter'),priceSort=document.getElementById('priceSort'),
+ sssFilter=document.getElementById('sssFilter'),ssFilter=document.getElementById('ssFilter'),
+ splusFilter=document.getElementById('splusFilter'),infoFilter=document.getElementById('infoFilter'),
+ filterCount=document.getElementById('filterCount');
 const fmt=n=>n.toLocaleString('vi-VN')+'đ';
 let activeRank='all';
 function render(){
  const q=search.value.trim().toLowerCase();
- const list=ACCS.filter(a=>(activeRank==='all'||a.rank===activeRank)&&
-  (!q||(a.id+' '+a.title+' '+a.meta.replace(/<br>/g,' ')).toLowerCase().includes(q)));
+ const [pMin,pMax]=priceFilter.value==='all'?[0,Infinity]:priceFilter.value.split('-').map(Number);
+ let list=ACCS.filter(a=>(activeRank==='all'||a.rank===activeRank)&&
+  a.price>=pMin&&a.price<pMax&&
+  a.sss>=+sssFilter.value&&a.ss>=+ssFilter.value&&a.splus>=+splusFilter.value&&
+  (infoFilter.value==='all'||a.info===infoFilter.value)&&
+  (!q||(a.id+' '+a.title+' '+a.meta.replace(/<br>/g,' ')+' '+(a.info==='dep'?'thông tin đẹp':'thông tin xấu')).toLowerCase().includes(q)));
+ if(priceSort.value==='asc')list=[...list].sort((a,b)=>a.price-b.price);
+ if(priceSort.value==='desc')list=[...list].sort((a,b)=>b.price-a.price);
+ filterCount.textContent='Hiện '+list.length+'/'+ACCS.length+' acc';
  grid.innerHTML=list.map(a=>`<article class="acc-card">
   <div class="acc-banner rank-cover"><img src="images/acc-rank/${a.id.toLowerCase()}.jpg?v=11" alt="Bìa ${a.title}" loading="lazy"></div>
   <div class="acc-body"><h3>#${a.id} · ${a.title}</h3><p class="acc-meta">${a.meta}</p>
@@ -58,6 +72,14 @@ document.getElementById('rankChips').addEventListener('click',e=>{
  render();
 });
 search.addEventListener('input',render);
+[priceFilter,priceSort,sssFilter,ssFilter,splusFilter,infoFilter].forEach(el=>el.addEventListener('change',render));
+document.getElementById('clearFilters').addEventListener('click',()=>{
+ search.value='';activeRank='all';
+ document.querySelectorAll('[data-rank]').forEach(c=>c.classList.toggle('active',c.dataset.rank==='all'));
+ priceFilter.value='all';priceSort.value='default';
+ sssFilter.value='0';ssFilter.value='0';splusFilter.value='0';infoFilter.value='all';
+ render();
+});
 grid.addEventListener('click',e=>{
  const btn=e.target.closest('[data-buy]');if(!btn)return;
  toast.textContent='Acc #'+btn.dataset.buy+' — đăng nhập để mua nhé!';
