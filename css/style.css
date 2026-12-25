@@ -202,6 +202,11 @@ body.vang-kim{--ink:#fff4d6;--muted:#d6be8c;background:linear-gradient(140deg,#1
 .cat-banner.b-logvip::before{content:none}
 .cat-banner.b-logvip b{text-shadow:0 2px 8px rgba(0,0,0,.85),0 2px 0 rgba(0,0,0,.35)}
 
+/* Bìa Reg Liên Quân: ảnh Alice gửi 25/12/2026 */
+.cat-banner.b-reg{background:linear-gradient(180deg,rgba(40,8,24,0) 38%,rgba(40,8,24,.8) 100%),url("../images/bia-reg-lien-quan.jpg") center 38%/cover no-repeat;justify-content:flex-end;padding:14px 12px 16px}
+.cat-banner.b-reg::before{content:none}
+.cat-banner.b-reg b{text-shadow:0 2px 8px rgba(0,0,0,.85),0 2px 0 rgba(0,0,0,.35)}
+
 /* Thanh trên mẫu 4: kính mờ vàng (Alice chốt 25/12/2026) — mọi trang có thanh trên */
 header.topbar{top:12px;padding:0 18px;background:transparent;box-shadow:none;border-bottom:0}
 header.topbar .topbar-in{gap:18px;min-height:74px;padding:10px 18px;border-radius:24px;background:linear-gradient(180deg,rgba(255,240,200,.22),rgba(255,240,200,.07) 55%,rgba(255,190,60,.10)),rgba(52,38,14,.66);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);border:1.5px solid rgba(255,220,140,.72);box-shadow:0 18px 40px rgba(28,18,4,.35),inset 0 1px 0 rgba(255,255,255,.28)}
