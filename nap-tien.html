@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nạp Tiền — AZGAMEVC</title>
+<meta name="description" content="Nạp tiền AZGAMEVC — chuyển khoản ngân hàng, ví điện tử, thẻ cào. Cộng số dư mua acc, túi mù.">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/nap-tien.css?v=2">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="logo" href="index.html"><span class="logo-badge">AZ</span><span class="logo-text">AZGAME<em>VC</em><small>SHOP ACC GIÁ RẺ · GIAO TỰ ĐỘNG</small></span></a>
+    <nav class="nav">
+      <a href="index.html"><i>🏠</i>TRANG CHỦ</a>
+      <a href="lich-su-giao-dich.html"><i>🎮</i>LỊCH SỬ MUA</a>
+      <a href="index.html#dich-vu"><i>🧩</i>DỊCH VỤ KHÁC</a>
+      <a href="dang-nhap.html"><i>👤</i>HỒ SƠ</a>
+      <a class="active" href="nap-tien.html"><i>💳</i>NẠP TIỀN</a>
+      <a href="lich-su-giao-dich.html"><i>💲</i>DÒNG TIỀN</a>
+      <a href="#"><i>📰</i>TIN TỨC</a>
+    </nav>
+    <a class="guest" href="dang-nhap.html"><span class="avatar">👤</span><span><b>Khách</b><small>0 đ</small></span></a>
+  </div>
+</header>
+
+<main class="wrap nap-page">
+  <p class="breadcrumb"><a href="index.html">Trang chủ</a> <span>›</span> Nạp tiền</p>
+  <div class="nap-head">
+    <div>
+      <p class="eyebrow">💳 NẠP TIỀN VÀO SỐ DƯ</p>
+      <h1>NẠP <span>TIỀN</span></h1>
+      <p class="nap-sub">Chọn cách nạp, chuyển đúng nội dung — số dư cộng vào tài khoản để mua acc, túi mù ngay.</p>
+    </div>
+    <div class="balance-box">
+      <small>SỐ DƯ HIỆN TẠI</small>
+      <b id="napBalance">0đ</b>
+      <span id="napUser">Chưa đăng nhập</span>
+    </div>
+  </div>
+
+  <div class="nap-grid">
+    <section class="nap-card">
+      <h2><span class="step">1</span> Chọn cách nạp</h2>
+      <div class="method-grid" id="methodGrid">
+        <button class="method active" data-method="bank"><span>🏦</span><b>Chuyển khoản</b><small>Ngân hàng · QR</small><em class="tag">Khuyên dùng</em></button>
+        <button class="method" data-method="wallet"><span>👛</span><b>Ví điện tử</b><small>MoMo · ZaloPay</small></button>
+        <button class="method" data-method="card"><span>🎫</span><b>Thẻ cào</b><small>Viettel · Vinaphone · Mobifone</small></button>
+      </div>
+
+      <h2><span class="step">2</span> Chọn số tiền nạp</h2>
+      <div class="amount-grid" id="amountGrid">
+        <button data-amount="10000">10.000đ</button>
+        <button data-amount="20000">20.000đ</button>
+        <button data-amount="50000" class="active">50.000đ</button>
+        <button data-amount="100000">100.000đ</button>
+        <button data-amount="200000">200.000đ</button>
+        <button data-amount="500000">500.000đ<em>+5%</em></button>
+        <button data-amount="1000000">1.000.000đ<em>+10%</em></button>
+        <button data-amount="2000000">2.000.000đ<em>+15%</em></button>
+      </div>
+      <label class="custom-amount">Hoặc nhập số tiền khác
+        <span><input id="customAmount" type="number" min="10000" step="1000" placeholder="Tối thiểu 10.000"> <b>đ</b></span>
+      </label>
+      <p class="bonus-line" id="bonusLine"></p>
+
+      <div id="cardForm" hidden>
+        <h2><span class="step">3</span> Nhập thẻ cào</h2>
+        <div class="card-fields">
+          <label>Nhà mạng
+            <select id="cardTelco"><option>Viettel</option><option>Vinaphone</option><option>Mobifone</option></select>
+          </label>
+          <label>Mệnh giá
+            <select id="cardValue"><option value="10000">10.000đ</option><option value="20000">20.000đ</option><option value="50000" selected>50.000đ</option><option value="100000">100.000đ</option><option value="200000">200.000đ</option><option value="500000">500.000đ</option></select>
+          </label>
+          <label>Số seri<input id="cardSerial" inputmode="numeric" placeholder="Nhập số seri"></label>
+          <label>Mã thẻ<input id="cardPin" inputmode="numeric" placeholder="Nhập mã thẻ"></label>
+        </div>
+        <p class="hint">Thẻ đúng mệnh giá được cộng 100% giá trị. Thẻ sai mệnh giá / đã dùng sẽ bị từ chối.</p>
+      </div>
+    </section>
+
+    <aside class="nap-card pay-box">
+      <h2>Thông tin thanh toán</h2>
+      <div id="payBank">
+        <div class="qr-box"><img id="bankQr" alt="Mã QR chuyển khoản MB Bank" src="https://img.vietqr.io/image/970422-7727082009-compact2.png?amount=50000&amp;addInfo=AZGAMEVC&amp;accountName=TRAN%20VAN%20HUY"><small>Quét QR bằng app ngân hàng<br>Số tiền + nội dung tự điền sẵn</small></div>
+        <div class="pay-row"><span>Ngân hàng</span><b id="bankName">—</b></div>
+        <div class="pay-row"><span>Số tài khoản</span><b id="bankAcc">—</b><button class="copy" data-copy="bankAcc">Copy</button></div>
+        <div class="pay-row"><span>Chủ tài khoản</span><b id="bankOwner">—</b></div>
+      </div>
+      <div id="payWallet" hidden>
+        <div class="qr-box"><span>QR</span><small>Mã QR ví điện tử<br>sẽ hiện ở đây</small></div>
+        <div class="pay-row"><span>Ví</span><b id="walletName">MoMo / ZaloPay</b></div>
+        <div class="pay-row"><span>Số điện thoại ví</span><b id="walletAcc">—</b><button class="copy" data-copy="walletAcc">Copy</button></div>
+        <div class="pay-row"><span>Chủ ví</span><b id="walletOwner">—</b></div>
+      </div>
+      <div class="pay-row amount-row"><span>Số tiền chuyển</span><b id="payAmount">50.000đ</b><button class="copy" id="copyAmount">Copy</button></div>
+      <div class="pay-row content-row"><span>Nội dung chuyển khoản</span><b id="payContent">AZGAMEVC</b><button class="copy" data-copy="payContent">Copy</button></div>
+      <p class="hint warn">⚠️ Chuyển <b>đúng số tiền + đúng nội dung</b> để hệ thống cộng tự động. Sai nội dung nhắn Zalo kèm ảnh chuyển khoản.</p>
+      <button class="btn-red nap-submit" id="napSubmit">TÔI ĐÃ CHUYỂN KHOẢN</button>
+      <p class="hint" id="napNote">Bấm nút sau khi chuyển xong để tạo yêu cầu nạp, admin kiểm tra và cộng tiền.</p>
+    </aside>
+  </div>
+
+  <section class="services nap-services">
+    <div><span>⚡</span><b>Cộng tiền nhanh</b><small>Đúng nội dung là cộng ngay 24/7</small></div>
+    <div><span>🎁</span><b>Khuyến mãi nạp</b><small>Nạp 500k +5% · 1 triệu +10% · 2 triệu +15%</small></div>
+    <div><span>🛡️</span><b>An toàn số dư</b><small>Số dư chỉ trừ khi bạn mua acc</small></div>
+    <div><span>🎧</span><b>Hỗ trợ nạp tiền</b><small>Chưa thấy cộng tiền, nhắn Zalo kèm ảnh bill</small></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div><b class="foot-logo">AZGAME<em>VC</em></b><p>Shop acc game giá rẻ, giao tự động, bảo hành uy tín.</p></div>
+    <div><b>Danh mục</b><a href="acc-rank.html">Acc Rank</a><a href="tui-mu.html">Túi Mù 49k</a><a href="tui-mu-1k.html">Túi Mù 1k SS-SSS</a></div>
+    <div><b>Hỗ trợ</b><a href="#">Hướng dẫn mua acc</a><a href="nap-tien.html">Hướng dẫn nạp tiền</a><a href="#">Chính sách bảo hành</a></div>
+    <div><b>Liên hệ</b><p>Zalo hỗ trợ 24/7<br>AZGAMEVC</p></div>
+  </div>
+  <p class="copy">© 2026 AZGAMEVC</p>
+</footer>
+
+<a class="zalo" href="#" aria-label="Chat Zalo">Zalo</a>
+<div class="toast" id="toast" hidden></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="js/firebase.js"></script>
+<script src="js/nap-tien.js?v=2"></script>
+</body>
+</html>
