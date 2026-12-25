@@ -41,6 +41,14 @@
         ".read": "auth != null && (auth.token.email === 'trhuyvan270809@gmail.com' || root.child('tuiMu1kStatus').child($bag).child('soldTo').val() === auth.uid)",
         ".write": "auth != null && auth.token.email === 'trhuyvan270809@gmail.com'"
       }
+    },
+    "depositRequests": {
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || auth.token.email === 'trhuyvan270809@gmail.com')",
+        "$req": {
+          ".write": "auth != null && (auth.token.email === 'trhuyvan270809@gmail.com' || (auth.uid === $uid && !data.exists()))"
+        }
+      }
     }
   }
 }
