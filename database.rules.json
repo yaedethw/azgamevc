@@ -1,0 +1,34 @@
+{
+  "rules": {
+    "users": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid && (!data.exists() ? newData.child('balance').val() === 0 : (newData.child('balance').val() === data.child('balance').val() || newData.child('balance').val() === data.child('balance').val() - 49000))"
+      }
+    },
+    "usernames": {
+      ".read": true,
+      "$name": {
+        ".write": "auth != null && (!data.exists() || data.child('uid').val() === auth.uid)"
+      }
+    },
+    "tuiMuStatus": {
+      ".read": true,
+      "$bag": {
+        ".write": "auth != null && (auth.token.email === 'trhuyvan270809@gmail.com' || (data.exists() && data.child('sold').val() === false && newData.child('sold').val() === true && newData.child('soldTo').val() === auth.uid && newData.parent().parent().child('users').child(auth.uid).child('balance').val() === root.child('users').child(auth.uid).child('balance').val() - 49000))"
+      }
+    },
+    "tuiMuSecrets": {
+      "$bag": {
+        ".read": "auth != null && (auth.token.email === 'trhuyvan270809@gmail.com' || root.child('tuiMuStatus').child($bag).child('soldTo').val() === auth.uid)",
+        ".write": "auth != null && auth.token.email === 'trhuyvan270809@gmail.com'"
+      }
+    },
+    "purchases": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid"
+      }
+    }
+  }
+}
