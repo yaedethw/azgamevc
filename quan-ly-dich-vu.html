@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quản lý dịch vụ — AZGAMEVC Admin</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="css/style.css?v=30">
+<style>
+.adm{max-width:1180px;margin:0 auto;padding:28px 16px 60px}
+.adm h1{margin:6px 0 4px;font-size:34px}.adm h1 span{color:#f5c542}
+.adm-sub{color:#d6be8c;margin:0 0 20px}
+.adm-state{background:#2c2210;border:1px solid rgba(245,197,66,.45);border-radius:16px;padding:18px 20px;line-height:1.6}
+.adm-state a{color:#f5c542;font-weight:800}
+.adm-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.adm-stat{background:#2c2210;border:1px solid rgba(245,197,66,.35);border-top:5px solid #f5c542;border-radius:14px;padding:14px}
+.adm-stat small{color:#d6be8c;display:block}.adm-stat b{font-size:26px;color:#fff4d6}
+.adm-tools{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.adm-tools input,.adm-tools select{background:#1c1408;border:1px solid rgba(245,197,66,.4);color:#fff4d6;border-radius:12px;padding:12px 14px;font-size:15px}
+.adm-tools input{flex:1;min-width:220px}
+.adm-chip{background:#2c2210;border:1px solid rgba(245,197,66,.45);color:#fff4d6;border-radius:999px;padding:11px 16px;font-weight:800;cursor:pointer}
+.adm-chip.active{background:linear-gradient(90deg,#f5c542,#ffcf5e);color:#2c1e04}
+.req{background:#2c2210;border:1px solid rgba(245,197,66,.35);border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 10px 28px rgba(0,0,0,.35)}
+.req-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.req-head b{font-size:19px}.req-time{color:#d6be8c;font-size:13px}
+.badge2{border-radius:999px;padding:5px 12px;font-weight:800;font-size:13px}
+.st-pending{background:rgba(245,197,66,.2);color:#ffd25a}.st-doing{background:rgba(59,130,246,.25);color:#93c5fd}
+.st-done{background:rgba(34,197,94,.2);color:#7ee2a0}.st-cancelled{background:rgba(230,33,23,.22);color:#ff9d8a}
+.req-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px 22px;margin:14px 0;line-height:1.55}
+.req-grid span{color:#d6be8c}.req-grid b{word-break:break-word}
+.req-actions{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+.req-actions button{border:0;border-radius:11px;padding:11px 15px;font-weight:800;cursor:pointer;background:#3a2c12;color:#fff4d6;border:1px solid rgba(245,197,66,.4)}
+.req-actions button.primary{background:linear-gradient(90deg,#f5c542,#ffcf5e);color:#2c1e04}
+.req-actions button.danger{background:rgba(230,33,23,.18);color:#ff9d8a}
+.req-actions button:disabled{opacity:.45;cursor:not-allowed}
+.req-note{flex:1;min-width:200px;background:#1c1408;border:1px solid rgba(245,197,66,.35);color:#fff4d6;border-radius:11px;padding:11px 13px}
+.adm-msg{margin:12px 0;font-weight:700}.adm-msg.err{color:#ff9d8a}.adm-msg.ok{color:#7ee2a0}
+.empty{text-align:center;color:#d6be8c;padding:42px 10px}
+</style>
+</head>
+<body class="vang-kim">
+<header class="topbar"><div class="wrap topbar-in">
+<a class="logo" href="index.html"><span class="logo-badge">AZ</span><span class="logo-text">AZGAME<em>VC</em><small>SHOP ACC GIÁ RẺ · GIAO TỰ ĐỘNG</small></span></a>
+<nav class="nav"><a href="index.html"><i>🏠</i>TRANG CHỦ</a><a href="dich-vu-khac.html"><i>🧩</i>DỊCH VỤ KHÁC</a><a class="active" href="quan-ly-dich-vu.html"><i>🛠️</i>QUẢN LÝ DỊCH VỤ</a><a href="cong-tien.html"><i>💰</i>CỘNG TIỀN</a><a href="nap-file-1k.html"><i>🎁</i>NẠP TÚI 1K</a></nav>
+<a class="guest" href="dang-nhap.html"><span class="avatar">👤</span><span><b>Khách</b><small>0 đ</small></span></a>
+</div></header>
+<main class="adm">
+<h1>🛠️ Quản lý <span>dịch vụ</span></h1>
+<p class="adm-sub">Chung sức · Cày thuê · Buff độ hot — yêu cầu khách gửi hiện tại đây theo thời gian thực.</p>
+<div class="adm-state" id="admState">Đang kiểm tra đăng nhập admin...</div>
+<div id="admPanel" hidden>
+  <div class="adm-stats" id="admStats"></div>
+  <div class="adm-tools">
+    <button class="adm-chip active" data-type="">Tất cả</button>
+    <button class="adm-chip" data-type="chung-suc">🎁 Chung sức</button>
+    <button class="adm-chip" data-type="cay-thue">⚔️ Cày thuê</button>
+    <button class="adm-chip" data-type="buff-hot">🔥 Buff độ hot</button>
+    <select id="admStatus"><option value="">Mọi trạng thái</option><option value="pending">Chờ xử lý</option><option value="doing">Đang làm</option><option value="done">Đã xong</option><option value="cancelled">Đã hủy</option></select>
+    <input id="admSearch" placeholder="Tìm tên khách / tên game / tài khoản / mã...">
+  </div>
+  <p class="adm-msg" id="admMsg" hidden></p>
+  <div id="admList"></div>
+</div>
+</main>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="js/firebase.js"></script>
+<script src="js/quan-ly-dich-vu.js?v=1"></script>
+</body>
+</html>
