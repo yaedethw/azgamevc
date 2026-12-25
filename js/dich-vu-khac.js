@@ -67,7 +67,8 @@
 })();
 
 // Cày thuê AZGAMEVC: form 4 phần — rank hiện tại, số sao, tài khoản, mật khẩu.
-// Giá/sao: dưới Cao Thủ 5.000đ, Cao Thủ 10.000đ, Chiến Thần trở lên 20.000đ.
+// Giá/sao: dưới Cao Thủ 5.000đ, Cao Thủ 10.000đ, Chiến Thần 20.000đ.
+// Thách Đấu: liên hệ Fanpage/Zalo, không tự tính tiền.
 (function () {
   var rankSel = document.getElementById('ctRank');
   if (!rankSel) return;
@@ -82,7 +83,15 @@
     return opt && opt.dataset.price ? parseInt(opt.dataset.price, 10) : 0;
   }
   function stars() { return parseInt(starsInp.value, 10) || 0; }
+  function isContact() {
+    var opt = rankSel.options[rankSel.selectedIndex];
+    return !!(opt && opt.dataset.contact);
+  }
   function updatePrice() {
+    if (isContact()) {
+      priceBox.textContent = 'Rank Thách Đấu: liên hệ Fanpage / Zalo để được báo giá nhé.';
+      return;
+    }
     var p = pricePerStar(), s = stars();
     priceBox.textContent = (p && s > 0)
       ? 'Tổng tiền: ' + s + ' sao × ' + fmt(p) + ' = ' + fmt(p * s)
@@ -105,6 +114,7 @@
     var account = document.getElementById('ctAccount').value.trim();
     var password = document.getElementById('ctPassword').value;
     if (!rank) { showMsg('Phần 1: bạn chọn mức rank hiện tại nhé.', false); return; }
+    if (isContact()) { showMsg('Rank Thách Đấu bạn liên hệ Fanpage / Zalo để được báo giá và đặt cày nhé.', false); return; }
     if (!s || s < 1) { showMsg('Phần 2: bạn chọn số sao cần cày nhé.', false); return; }
     if (!account) { showMsg('Phần 3: bạn điền tài khoản game nhé.', false); return; }
     if (!password) { showMsg('Phần 4: bạn điền mật khẩu game nhé.', false); return; }
