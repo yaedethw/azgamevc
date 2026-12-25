@@ -45,7 +45,7 @@
       <h2><span class="step">1</span> Chọn cách nạp</h2>
       <div class="method-grid" id="methodGrid">
         <button class="method active" data-method="bank"><span>🏦</span><b>Chuyển khoản</b><small>Ngân hàng · QR</small><em class="tag">Khuyên dùng</em></button>
-        <button class="method" data-method="wallet"><span>👛</span><b>Ví điện tử</b><small>MoMo · ZaloPay</small></button>
+        <button class="method" data-method="wallet"><span>👛</span><b>Ví điện tử</b><small>ZaloPay · QR</small></button>
         <button class="method" data-method="card"><span>🎫</span><b>Thẻ cào</b><small>Viettel · Vinaphone · Mobifone</small></button>
       </div>
 
@@ -90,10 +90,10 @@
         <div class="pay-row"><span>Chủ tài khoản</span><b id="bankOwner">—</b></div>
       </div>
       <div id="payWallet" hidden>
-        <div class="qr-box"><span>QR</span><small>Mã QR ví điện tử<br>sẽ hiện ở đây</small></div>
-        <div class="pay-row"><span>Ví</span><b id="walletName">MoMo / ZaloPay</b></div>
-        <div class="pay-row"><span>Số điện thoại ví</span><b id="walletAcc">—</b><button class="copy" data-copy="walletAcc">Copy</button></div>
-        <div class="pay-row"><span>Chủ ví</span><b id="walletOwner">—</b></div>
+        <div class="qr-box"><img id="walletQr" alt="Mã QR nạp ví ZaloPay 0971347178" src="https://img.vietqr.io/image/971101-0971347178-compact2.png?amount=50000&amp;addInfo=AZGAMEVC&amp;accountName=TRAN%20VAN%20HUY"><small>Quét QR bằng ZaloPay hoặc app ngân hàng<br>Số tiền + nội dung tự điền sẵn</small></div>
+        <div class="pay-row"><span>Ví</span><b id="walletName">ZaloPay</b></div>
+        <div class="pay-row"><span>Số điện thoại ví</span><b id="walletAcc">0971347178</b><button class="copy" data-copy="walletAcc">Copy</button></div>
+        <div class="pay-row"><span>Chủ ví</span><b id="walletOwner">TRAN VAN HUY</b></div>
       </div>
       <div class="pay-row amount-row"><span>Số tiền chuyển</span><b id="payAmount">50.000đ</b><button class="copy" id="copyAmount">Copy</button></div>
       <div class="pay-row content-row"><span>Nội dung chuyển khoản</span><b id="payContent">AZGAMEVC</b><button class="copy" data-copy="payContent">Copy</button></div>
@@ -131,6 +131,6 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script src="js/firebase.js?v=35"></script>
-<script src="js/nap-tien.js?v=2"></script>
+<script src="js/nap-tien.js?v=38"></script>
 </body>
 </html>
