@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Đăng nhập / Đăng ký — AZGAMEVC</title>
+<meta name="description" content="Đăng nhập hoặc tạo tài khoản AZGAMEVC để nạp tiền, mua acc và nhận nick tự động.">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="logo" href="index.html"><span class="logo-badge">AZ</span><span class="logo-text">AZGAME<em>VC</em><small>SHOP ACC GIÁ RẺ · GIAO TỰ ĐỘNG</small></span></a>
+    <nav class="nav">
+      <a href="index.html"><i>🏠</i>TRANG CHỦ</a>
+      <a href="lich-su-giao-dich.html"><i>🎮</i>LỊCH SỬ MUA</a>
+      <a href="index.html#dich-vu"><i>🧩</i>DỊCH VỤ KHÁC</a>
+      <a class="active" href="dang-nhap.html"><i>👤</i>HỒ SƠ</a>
+      <a href="index.html#nap-tien"><i>💳</i>NẠP TIỀN</a>
+      <a href="lich-su-giao-dich.html"><i>💲</i>DÒNG TIỀN</a>
+      <a href="#"><i>📰</i>TIN TỨC</a>
+    </nav>
+    <div class="guest"><span class="avatar">👤</span><span><b>Khách</b><small>0 đ</small></span></div>
+  </div>
+</header>
+
+<main class="auth-wrap wrap">
+  <section class="auth-intro">
+    <p class="eyebrow">🔥 TÀI KHOẢN AZGAMEVC</p>
+    <h1>ĐĂNG NHẬP<br><span>MUA ACC NHANH HƠN</span></h1>
+    <p>Nạp tiền, mua acc và nhận nick tự động chỉ trong vài giây. Lịch sử giao dịch và acc đã mua được lưu đầy đủ trong tài khoản của bạn.</p>
+    <div class="auth-benefits">
+      <div><span>⚡</span><b>Giao nick tự động</b><small>Nhận acc ngay sau khi thanh toán</small></div>
+      <div><span>🛡️</span><b>Bảo hành uy tín</b><small>Trắng thông tin, hỗ trợ đổi trả</small></div>
+      <div><span>💳</span><b>Nạp tiền nhanh</b><small>Thẻ cào, chuyển khoản, ví điện tử</small></div>
+      <div><span>🎧</span><b>Hỗ trợ 24/7</b><small>Admin phản hồi nhanh qua Zalo</small></div>
+    </div>
+    <div class="auth-art" aria-hidden="true">
+      <div class="mini-card mc1">⚔️<b>ACC RANK</b></div>
+      <div class="mini-card mc2">🎁<b>TÚI MÙ</b></div>
+      <div class="mini-card mc3">💎<b>ACC VIP</b></div>
+    </div>
+  </section>
+
+  <section class="auth-card" aria-label="Đăng nhập và đăng ký">
+    <div class="auth-tabs" role="tablist">
+      <button class="auth-tab active" id="tabLogin" type="button" role="tab" aria-selected="true">ĐĂNG NHẬP</button>
+      <button class="auth-tab" id="tabRegister" type="button" role="tab" aria-selected="false">ĐĂNG KÝ</button>
+    </div>
+
+    <form id="loginForm" novalidate>
+      <h2>Chào mừng trở lại 👋</h2>
+      <p class="auth-sub">Đăng nhập để tiếp tục mua acc nhé.</p>
+      <label class="field"><span>Tên đăng nhập hoặc email</span>
+        <div class="input-box"><i>👤</i><input id="loginId" type="text" autocomplete="username" placeholder="Ví dụ: thangvt12"></div>
+        <small class="error" id="loginIdError"></small>
+      </label>
+      <label class="field"><span>Mật khẩu</span>
+        <div class="input-box"><i>🔒</i><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu"><button class="eye" type="button" data-eye="loginPassword" aria-label="Hiện mật khẩu">👁️</button></div>
+        <small class="error" id="loginPasswordError"></small>
+      </label>
+      <div class="auth-row">
+        <label class="check"><input id="remember" type="checkbox" checked> Ghi nhớ đăng nhập</label>
+        <a href="#" id="forgotLink">Quên mật khẩu?</a>
+      </div>
+      <button class="btn-auth" type="submit">ĐĂNG NHẬP</button>
+      <p class="auth-switch">Chưa có tài khoản? <button type="button" data-switch="register">Đăng ký ngay</button></p>
+    </form>
+
+    <form id="registerForm" hidden novalidate>
+      <h2>Tạo tài khoản mới 🎉</h2>
+      <p class="auth-sub">Chỉ mất 30 giây, mua acc được ngay.</p>
+      <label class="field"><span>Tên đăng nhập</span>
+        <div class="input-box"><i>👤</i><input id="regUsername" type="text" autocomplete="username" placeholder="Từ 4 ký tự, không dấu cách"></div>
+        <small class="error" id="regUsernameError"></small>
+      </label>
+      <label class="field"><span>Email</span>
+        <div class="input-box"><i>✉️</i><input id="regEmail" type="email" autocomplete="email" placeholder="Ví dụ: ban@gmail.com"></div>
+        <small class="error" id="regEmailError"></small>
+      </label>
+      <div class="field-grid">
+        <label class="field"><span>Mật khẩu</span>
+          <div class="input-box"><i>🔒</i><input id="regPassword" type="password" autocomplete="new-password" placeholder="Từ 6 ký tự"><button class="eye" type="button" data-eye="regPassword" aria-label="Hiện mật khẩu">👁️</button></div>
+          <small class="error" id="regPasswordError"></small>
+        </label>
+        <label class="field"><span>Nhập lại mật khẩu</span>
+          <div class="input-box"><i>🔐</i><input id="regPassword2" type="password" autocomplete="new-password" placeholder="Nhập lại mật khẩu"></div>
+          <small class="error" id="regPassword2Error"></small>
+        </label>
+      </div>
+      <label class="check terms"><input id="agree" type="checkbox"> Tôi đồng ý với <a href="#">Điều khoản sử dụng</a> và <a href="#">Chính sách bảo hành</a></label>
+      <small class="error" id="agreeError"></small>
+      <button class="btn-auth" type="submit">TẠO TÀI KHOẢN</button>
+      <p class="auth-switch">Đã có tài khoản? <button type="button" data-switch="login">Đăng nhập</button></p>
+    </form>
+
+    <div class="auth-secure">🔒 Thông tin tài khoản được bảo mật · Hỗ trợ Zalo 24/7</div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div><b class="foot-logo">AZGAME<em>VC</em></b><p>Shop acc game giá rẻ, giao tự động, bảo hành uy tín.</p></div>
+    <div><b>Danh mục</b><a href="index.html#danh-muc">Acc Rank</a><a href="index.html#acc">Túi Mù</a><a href="index.html#acc">Acc Kẹp Skin</a></div>
+    <div><b>Hỗ trợ</b><a href="#">Hướng dẫn mua acc</a><a href="index.html#nap-tien">Hướng dẫn nạp tiền</a><a href="#">Chính sách bảo hành</a></div>
+    <div><b>Liên hệ</b><p>Zalo hỗ trợ 24/7<br>AZGAMEVC</p></div>
+  </div>
+  <p class="copy">© 2026 AZGAMEVC</p>
+</footer>
+
+<a class="zalo" href="#" aria-label="Chat Zalo">Zalo</a>
+<div class="toast" id="toast" hidden></div>
+<script src="js/auth.js"></script>
+</body>
+</html>
