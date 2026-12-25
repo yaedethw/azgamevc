@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cộng tiền — AZGAMEVC Admin</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="css/style.css?v=7">
+<style>
+.admin-box{max-width:640px;margin:40px auto;background:#fff;border-radius:20px;padding:28px;box-shadow:0 10px 34px rgba(30,20,80,.12)}
+.admin-box label{display:block;font-weight:700;margin:16px 0 6px}
+.admin-box input{width:100%;box-sizing:border-box;padding:13px 14px;border:1px solid #ddd;border-radius:12px;font-size:16px}
+.admin-box button{border:0;border-radius:12px;padding:14px 22px;font-size:16px;font-weight:800;cursor:pointer;margin-top:20px;background:linear-gradient(90deg,#f97316,#e11d48);color:#fff}
+.admin-box button:disabled{opacity:.45;cursor:not-allowed}
+#topupMsg{font-size:17px;line-height:1.55}
+</style>
+</head>
+<body>
+<main class="wrap">
+ <div class="admin-box">
+  <h2>💰 Cộng tiền tài khoản (Admin)</h2>
+  <p id="adminState">Đang kiểm tra đăng nhập...</p>
+  <label for="topupUser">Tên đăng nhập</label>
+  <input id="topupUser" value="duy123123123" autocomplete="off">
+  <label for="topupAmount">Số tiền cộng (đ)</label>
+  <input id="topupAmount" type="number" value="1000000000" min="1" step="1">
+  <button id="btnTopup" disabled>CỘNG 1.000.000.000đ</button>
+  <p id="topupMsg"></p>
+ </div>
+</main>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="js/firebase.js"></script>
+<script src="js/cong-tien.js?v=1"></script>
+</body>
+</html>
