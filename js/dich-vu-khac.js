@@ -16,12 +16,41 @@
   chooseBox.querySelectorAll('button').forEach(function (b) {
     b.addEventListener('click', function () { pick(b.dataset.service); });
   });
+  // Tách 2 bảng: ấn Chung sức chỉ hiện bảng Chung sức, ấn Cày thuê chỉ hiện bảng Cày thuê.
+  var formIds = ['dat-dich-vu', 'dat-cay-thue'];
+  function showForm(target, scroll) {
+    formIds.forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.hidden = (id !== target);
+    });
+    if (target && scroll) {
+      document.getElementById(target).scrollIntoView({ behavior: 'smooth' });
+    }
+  }
   document.querySelectorAll('.svc-order').forEach(function (b) {
     b.addEventListener('click', function () {
-      var target = b.dataset.target || 'dat-dich-vu';
-      document.getElementById(target).scrollIntoView({ behavior: 'smooth' });
+      var target = b.dataset.target || '';
+      if (!target) {
+        showForm('', false);
+        var toast = document.getElementById('toast');
+        if (toast) {
+          toast.textContent = 'Buff độ hot bạn nhắn Zalo để đặt nhé.';
+          toast.hidden = false;
+          setTimeout(function () { toast.hidden = true; }, 3200);
+        }
+        return;
+      }
+      showForm(target, true);
+      try {
+        history.replaceState(null, '', target === 'dat-cay-thue' ? '#cay-thue' : '#chung-suc');
+      } catch (e) {}
     });
   });
+  // Vào từ trang chủ (#chung-suc / #cay-thue) thì hiện đúng bảng đó, còn lại ẩn cả hai.
+  var hash = (location.hash || '').replace('#', '');
+  if (hash === 'cay-thue' || hash === 'dat-cay-thue') showForm('dat-cay-thue', false);
+  else if (hash === 'chung-suc' || hash === 'dat-dich-vu') showForm('dat-dich-vu', false);
+  else showForm('', false);
 
   function showMsg(text, ok) {
     msg.hidden = false;
