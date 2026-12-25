@@ -411,3 +411,27 @@ body.vang-kim .admin-box button,body.vang-kim .file-label{background:linear-grad
 .social-zalo{width:62px;height:62px;background:linear-gradient(145deg,#1492ff,#0068ff 62%,#0057d9);font-size:16px;box-shadow:0 12px 26px rgba(0,104,255,.45),inset 0 1px 0 rgba(255,255,255,.4)}
 @media(max-width:560px){.social-float{right:14px;bottom:14px;gap:10px}.social-btn{width:52px;height:52px}.social-btn svg{width:28px;height:28px}.social-zalo{width:56px;height:56px;font-size:15px}}
 
+
+/* Popup đăng xuất chỉnh chu thay confirm mặc định (25/12/2026) */
+.az-logout-overlay{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:20px;background:rgba(12,8,2,.68);backdrop-filter:blur(8px) saturate(130%);-webkit-backdrop-filter:blur(8px) saturate(130%);opacity:0;transition:opacity .2s ease}
+.az-logout-overlay.show{opacity:1}
+.az-logout-card{width:min(430px,100%);background:linear-gradient(165deg,#3a2b11 0%,#2c2210 48%,#1d1507 100%);border:1.5px solid rgba(245,197,66,.55);border-radius:26px;padding:34px 32px 30px;text-align:center;color:#fff4d6;box-shadow:0 30px 80px rgba(0,0,0,.62),inset 0 1px 0 rgba(255,255,255,.14);transform:translateY(14px) scale(.97);transition:transform .22s cubic-bezier(.2,.9,.3,1.25);position:relative;overflow:hidden}
+.az-logout-overlay.show .az-logout-card{transform:none}
+.az-logout-card::before{content:"";position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,#b47814,#f5c542,#ffe08a,#f5c542,#b47814)}
+.az-logout-icon{width:76px;height:76px;margin:2px auto 18px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 32% 26%,#ffe08a,#f5c542 58%,#c98a12);color:#2c1e04;box-shadow:0 14px 32px rgba(245,197,66,.34),inset 0 2px 0 rgba(255,255,255,.65)}
+.az-logout-icon svg{width:38px;height:38px}
+.az-logout-card h2{font-size:27px;line-height:1.25;margin:0 0 10px;color:#fff8e6}
+.az-logout-card p{margin:0;color:#d6be8c;font-size:16px;line-height:1.65}
+.az-logout-card p b{color:#ffd968}
+.az-logout-error{display:none;margin-top:16px;padding:12px 14px;border-radius:12px;background:rgba(255,90,70,.14);border:1px solid rgba(255,130,110,.45);color:#ffb3a3;font-weight:700;line-height:1.5}
+.az-logout-error.show{display:block}
+.az-logout-actions{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:26px}
+.az-logout-btn{border-radius:15px;padding:15px 12px;font:inherit;font-size:16.5px;font-weight:900;cursor:pointer;transition:transform .16s ease,filter .16s ease,box-shadow .16s ease}
+.az-logout-btn:hover{transform:translateY(-2px);filter:brightness(1.06)}
+.az-logout-btn:active{transform:translateY(0)}
+.az-logout-btn:focus-visible{outline:3px solid #ffe08a;outline-offset:3px}
+.az-logout-btn[disabled]{opacity:.62;cursor:wait;transform:none}
+.az-logout-stay{background:rgba(255,244,214,.08);border:1.5px solid rgba(245,197,66,.48);color:#fff4d6}
+.az-logout-go{background:linear-gradient(90deg,#f5c542,#ffcf5e);border:1.5px solid transparent;color:#2c1e04;box-shadow:0 12px 28px rgba(245,197,66,.3)}
+@media(max-width:480px){.az-logout-card{padding:30px 22px 24px;border-radius:22px}.az-logout-card h2{font-size:24px}.az-logout-actions{grid-template-columns:1fr}.az-logout-go{order:-1}}
+@media(prefers-reduced-motion:reduce){.az-logout-overlay,.az-logout-card,.az-logout-btn{transition:none}}
