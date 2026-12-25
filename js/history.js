@@ -1,4 +1,5 @@
-// Dữ liệu mẫu để xem giao diện — khi nối Firebase sẽ thay bằng giao dịch thật của tài khoản.
+// Giao dịch mua thật lấy từ Firebase purchases/<uid> (kèm tài khoản/mật khẩu acc đã mua),
+// hiện trên cùng; các dòng dưới là dữ liệu mẫu giao diện.
 const TRANSACTIONS=[
  {code:'GD25122510',time:'25/12/2026 · 12:05',type:'nap',icon:'💳',title:'Nạp tiền chuyển khoản',sub:'Ngân hàng · Nội dung AZGAMEVC',method:'Chuyển khoản',amount:200000,balance:703000,status:'pending'},
  {code:'GD25122509',time:'25/12/2026 · 11:42',type:'mua',icon:'🛡️',title:'Mua acc #AZ003 · Log 112 Tướng - 210 Skin',sub:'Giao nick tự động · Bảo hành 100%',method:'Số dư tài khoản',amount:-349000,balance:703000,status:'ok'},
@@ -11,6 +12,8 @@ const TRANSACTIONS=[
  {code:'GD25122302',time:'23/12/2026 · 21:57',type:'nap',icon:'📱',title:'Nạp ví MoMo',sub:'Ví điện tử · Cộng tự động',method:'MoMo',amount:500000,balance:500000,status:'ok'},
  {code:'GD25122301',time:'23/12/2026 · 21:40',type:'nap',icon:'🎫',title:'Nạp thẻ cào Vinaphone',sub:'Thẻ sai mệnh giá · Không cộng tiền',method:'Thẻ cào',amount:100000,balance:0,status:'fail'},
 ];
+let REAL=[]; // giao dịch mua thật từ Firebase
+const allTx=()=>REAL.concat(TRANSACTIONS);
 const PAGE_SIZE=6;
 const STATUS={ok:['Thành công','ok'],pending:['Đang xử lý','pending'],fail:['Thất bại','fail']};
 const fmt=n=>(n>0?'+':n<0?'−':'')+Math.abs(n).toLocaleString('vi-VN')+'đ';
@@ -21,22 +24,22 @@ const body=document.getElementById('txBody'),empty=document.getElementById('empt
 let type='all',page=1;
 
 function stats(){
- const ok=TRANSACTIONS.filter(t=>t.status==='ok');
+ const ok=allTx().filter(t=>t.status==='ok');
  const totalIn=ok.filter(t=>t.type==='nap').reduce((s,t)=>s+t.amount,0);
  const totalOut=Math.abs(ok.filter(t=>t.type==='mua').reduce((s,t)=>s+t.amount,0));
- const balance=ok.length?ok[0].balance:0;
+ const balance=(window.azProfile&&typeof window.azProfile.balance==='number')?window.azProfile.balance:(ok.length?ok[0].balance:0);
  document.getElementById('statBalance').textContent=fmtPlain(balance);
  document.getElementById('statIn').textContent=fmtPlain(totalIn);
  document.getElementById('statOut').textContent=fmtPlain(totalOut);
- document.getElementById('statCount').textContent=TRANSACTIONS.length;
- document.getElementById('statCountSub').textContent=ok.length+' thành công · '+TRANSACTIONS.filter(t=>t.status==='pending').length+' đang xử lý';
+ document.getElementById('statCount').textContent=allTx().length;
+ document.getElementById('statCountSub').textContent=ok.length+' thành công · '+allTx().filter(t=>t.status==='pending').length+' đang xử lý';
  const guestBalance=document.querySelector('.guest small');
  if(guestBalance)guestBalance.textContent=fmtPlain(balance).replace('đ',' đ');
 }
 function filtered(){
  const q=search.value.trim().toLowerCase();
- return TRANSACTIONS.filter(t=>(type==='all'||t.type===type)&&
-  (!q||(t.code+' '+t.title+' '+t.sub+' '+t.method).toLowerCase().includes(q)));
+ return allTx().filter(t=>(type==='all'||t.type===type)&&
+  (!q||(t.code+' '+t.title+' '+t.sub+' '+t.method+' '+(t.account||'')).toLowerCase().includes(q)));
 }
 function render(){
  const list=filtered(),pages=Math.max(1,Math.ceil(list.length/PAGE_SIZE));
@@ -45,7 +48,7 @@ function render(){
  body.innerHTML=rows.map(t=>`<tr>
   <td class="tx-code">#${t.code}</td>
   <td class="tx-time">${t.time.replace(' · ','<br>')}</td>
-  <td><div class="tx-desc"><span class="tx-ic ${t.type}">${t.icon}</span><span>${t.title}<small>${t.sub}</small></span></div></td>
+  <td><div class="tx-desc"><span class="tx-ic ${t.type}">${t.icon}</span><span>${t.title}<small>${t.account?'Tài khoản: '+esc(t.account)+' · Mật khẩu: '+esc(t.password||'')+' — bấm Chi tiết để copy':t.sub}</small></span></div></td>
   <td class="tx-method">${t.method}</td>
   <td class="num"><span class="tx-amount ${t.amount>=0?'plus':'minus'}">${fmt(t.amount)}</span></td>
   <td class="num tx-balance">${fmtPlain(t.balance)}</td>
@@ -71,7 +74,7 @@ pager.addEventListener('click',e=>{
 });
 body.addEventListener('click',e=>{
  const btn=e.target.closest('[data-detail]');if(!btn)return;
- const t=TRANSACTIONS.find(x=>x.code===btn.dataset.detail);if(!t)return;
+ const t=allTx().find(x=>x.code===btn.dataset.detail);if(!t)return;
  document.getElementById('modalTitle').textContent=t.title;
  document.getElementById('modalBody').innerHTML=`
   <div class="detail-row"><span>Mã giao dịch</span><b>#${t.code}</b></div>
@@ -80,7 +83,11 @@ body.addEventListener('click',e=>{
   <div class="detail-row"><span>Số tiền</span><b class="tx-amount ${t.amount>=0?'plus':'minus'}">${fmt(t.amount)}</b></div>
   <div class="detail-row"><span>Số dư sau giao dịch</span><b>${fmtPlain(t.balance)}</b></div>
   <div class="detail-row"><span>Trạng thái</span><b><span class="badge ${STATUS[t.status][1]}">${STATUS[t.status][0]}</span></b></div>
-  <div class="detail-row"><span>Ghi chú</span><b>${t.sub}</b></div>`;
+  <div class="detail-row"><span>Ghi chú</span><b>${t.sub}</b></div>
+  ${t.account?`<div class="cred-box"><p>🎮 Thông tin acc đã mua</p>
+   <div class="cred-row"><span>Tài khoản</span><b id="histAcc">${esc(t.account)}</b><button data-copy="histAcc">Copy</button></div>
+   <div class="cred-row"><span>Mật khẩu</span><b id="histPass">${esc(t.password||'')}</b><button data-copy="histPass">Copy</button></div>
+   <small>Đổi mật khẩu ngay sau khi đăng nhập và lưu lại thông tin này nhé.</small></div>`:''}`;
  modal.hidden=false;
 });
 const closeModal=()=>modal.hidden=true;
@@ -88,4 +95,35 @@ document.getElementById('modalClose').addEventListener('click',closeModal);
 document.getElementById('modalOk').addEventListener('click',closeModal);
 modal.addEventListener('click',e=>{if(e.target===modal)closeModal();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+
+const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('modalBody').addEventListener('click',e=>{
+ const b=e.target.closest('[data-copy]');if(!b)return;
+ navigator.clipboard.writeText(document.getElementById(b.dataset.copy).textContent);
+ b.textContent='Đã copy';setTimeout(()=>b.textContent='Copy',1500);
+});
+// Mua thật: purchases/<uid>/<mã túi> {bag,price,time,account,password}
+function fmtTime(ms){const d=new Date(ms),p=n=>String(n).padStart(2,'0');
+ return p(d.getDate())+'/'+p(d.getMonth()+1)+'/'+d.getFullYear()+' · '+p(d.getHours())+':'+p(d.getMinutes());}
+async function loadReal(user){
+ if(!user){REAL=[];stats();render();return;}
+ azDb.ref('purchases/'+user.uid).on('value',async snap=>{
+  const data=snap.val()||{};
+  const items=Object.values(data).sort((a,b)=>(b.time||0)-(a.time||0));
+  // Thiếu tk/mk trong purchases thì lấy từ kho bí mật của đúng túi (chỉ người mua đọc được)
+  await Promise.all(items.map(async it=>{
+   if(it.account)return;
+   const branch=String(it.bag||'').startsWith('K')?'tuiMu1kSecrets/':'tuiMuSecrets/';
+   try{const sec=(await azDb.ref(branch+it.bag).once('value')).val();
+    if(sec){it.account=sec.account;it.password=sec.password;}}catch(e){}
+  }));
+  REAL=items.map(it=>({code:'MUA-'+it.bag,time:fmtTime(it.time||Date.now()),type:'mua',icon:'🎁',
+   title:'Mua '+(String(it.bag).startsWith('K')?'Túi Mù 1K SS-SSS':'Túi Mù GTS Siêu Phẩm')+' #'+it.bag,
+   sub:'Giao nick tự động · Bảo hành 100%',method:'Số dư tài khoản',
+   amount:-(it.price||0),balance:(window.azProfile&&window.azProfile.balance)||0,status:'ok',
+   account:it.account||'',password:it.password||''}));
+  stats();render();
+ },()=>{});
+}
+if(window.azAuth||typeof azAuth!=='undefined')azAuth.onAuthStateChanged(loadReal);
 stats();render();
