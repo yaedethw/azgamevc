@@ -22,12 +22,13 @@ const card=a=>`<article class="acc-card">
   <div class="acc-body"><h3>#${a.id} · ${a.title}</h3><p class="acc-meta">${a.meta}</p>
   <div class="acc-foot"><span class="price"><s>${fmt(a.old)}</s>${fmt(a.price)}</span>
   <button class="btn-buy" data-buy="${a.id}">MUA NGAY</button></div></div></article>`;
+let activeCat='all';
 function render(){
  const q=search.value.trim().toLowerCase();
  let total=0;
  document.querySelectorAll('[data-grid]').forEach(grid=>{
   const cat=grid.dataset.grid;
-  const list=ACCS.filter(a=>a.cat===cat&&(!q||(a.id+' '+a.title+' '+a.meta).toLowerCase().includes(q)));
+  const list=(activeCat!=='all'&&cat!==activeCat)?[]:ACCS.filter(a=>a.cat===cat&&(!q||(a.id+' '+a.title+' '+a.meta).toLowerCase().includes(q)));
   grid.innerHTML=list.map(card).join('');
   total+=list.length;
   const room=grid.closest('.room');
@@ -37,9 +38,24 @@ function render(){
  });
  empty.hidden=total>0;
 }
-document.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',()=>{
- const el=document.getElementById(b.dataset.goto);
- if(el)el.scrollIntoView({behavior:'smooth'});
+function showRoom(cat,scroll=true){
+ activeCat=cat;
+ document.querySelectorAll('.chip[data-room]').forEach(c=>c.classList.toggle('active',c.dataset.room===cat));
+ render();
+ if(scroll){
+  const el=cat==='all'?document.getElementById('acc'):document.getElementById('room-'+cat);
+  if(el)setTimeout(()=>el.scrollIntoView({behavior:'smooth'}),30);
+ }
+}
+document.querySelectorAll('[data-room]').forEach(b=>b.addEventListener('click',e=>{
+ e.preventDefault();
+ showRoom(b.dataset.room);
+ history.replaceState(null,'',b.getAttribute('href'));
+}));
+document.querySelectorAll('.cat-card[data-cat]').forEach(cardEl=>cardEl.addEventListener('click',e=>{
+ if(e.target.closest('a'))return;
+ showRoom(cardEl.dataset.cat);
+ history.replaceState(null,'','#room-'+cardEl.dataset.cat);
 }));
 search.addEventListener('input',render);
 document.querySelector('main').addEventListener('click',e=>{
@@ -47,4 +63,5 @@ document.querySelector('main').addEventListener('click',e=>{
  toast.textContent='Acc #'+btn.dataset.buy+' — đăng nhập để mua nhé!';
  toast.hidden=false;setTimeout(()=>toast.hidden=true,2600);
 });
-render();
+const hashCat=location.hash.replace('#room-','');
+if(['rank','tuimu','log','kep'].includes(hashCat))showRoom(hashCat,false);else render();
