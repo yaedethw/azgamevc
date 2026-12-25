@@ -1,12 +1,13 @@
-// Admin nạp acc túi mù: vlcmregvip001..100, mật khẩu 8 số ngẫu nhiên.
+// Admin nạp acc túi mù: vlcmregvip001..100, mật khẩu 10 ký tự ngẫu nhiên (chữ, số, ký tự).
 // Chỉ tài khoản admin mới ghi được (Firebase Rules chặn phía server).
 const ADMIN_EMAIL='trhuyvan270809@gmail.com';
 const state=document.getElementById('adminState'),btn=document.getElementById('btnImport'),
  msg=document.getElementById('importMsg'),list=document.getElementById('credList'),
  dl=document.getElementById('btnDownload');
 function randPass(){
- const a=new Uint32Array(1);crypto.getRandomValues(a);
- return String(10000000+(a[0]%90000000));
+ const chars='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789@#$%&*!?';
+ const a=new Uint32Array(10);crypto.getRandomValues(a);
+ return Array.from(a,x=>chars[x%chars.length]).join('');
 }
 azAuth.onAuthStateChanged(user=>{
  if(!user){state.innerHTML='Chưa đăng nhập. <a href="dang-nhap.html">Đăng nhập admin</a> rồi quay lại trang này.';btn.disabled=true;return;}
