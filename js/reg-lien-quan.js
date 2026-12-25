@@ -18,7 +18,8 @@ const grid=document.getElementById('regGrid'),
  priceFilter=document.getElementById('priceFilter'),priceSort=document.getElementById('priceSort'),
  sssFilter=document.getElementById('sssFilter'),ssFilter=document.getElementById('ssFilter'),
  splusFilter=document.getElementById('splusFilter'),infoFilter=document.getElementById('infoFilter'),
- filterCount=document.getElementById('filterCount');
+ filterCount=document.getElementById('filterCount'),pagination=document.getElementById('pagination');
+const PAGE_SIZE=20;let page=1;
 const fmt=n=>n.toLocaleString('vi-VN')+'đ';
 function render(){
  const q=search.value.trim().toLowerCase();
@@ -29,7 +30,13 @@ function render(){
   (!q||(a.id+' '+a.title+' '+a.meta+' '+a.price+' '+(a.info==='dep'?'thông tin đẹp':'thông tin xấu')).toLowerCase().includes(q)));
  if(priceSort.value==='asc')list=[...list].sort((a,b)=>a.price-b.price);
  if(priceSort.value==='desc')list=[...list].sort((a,b)=>b.price-a.price);
- grid.innerHTML=list.map(a=>`<article class="acc-card">
+ const totalPages=Math.max(1,Math.ceil(list.length/PAGE_SIZE));
+ if(page>totalPages)page=totalPages;
+ const pageList=list.slice((page-1)*PAGE_SIZE,page*PAGE_SIZE);
+ pagination.innerHTML=list.length?'<button data-page="prev" '+(page===1?'disabled':'')+'>← Trước</button>'+
+  Array.from({length:totalPages},(_,i)=>'<button data-page="'+(i+1)+'" class="'+(i+1===page?'active':'')+'">'+(i+1)+'</button>').join('')+
+  '<button data-page="next" '+(page===totalPages?'disabled':'')+'>Sau →</button>':'';
+ grid.innerHTML=pageList.map(a=>`<article class="acc-card">
   <div class="acc-banner ${a.cls}"><b>${a.banner}</b></div>
   <div class="acc-body"><h3>#${a.id} · ${a.title}</h3><p class="acc-meta">${a.meta}</p>
   <div class="acc-foot"><span class="price">${a.old>a.price?`<s>${fmt(a.old)}</s>`:''}${fmt(a.price)}</span>
@@ -37,10 +44,10 @@ function render(){
  filterCount.textContent='Hiện '+list.length+'/'+REGS.length+' acc';
  empty.hidden=list.length>0;
 }
-search.addEventListener('input',render);
-[priceFilter,priceSort,sssFilter,ssFilter,splusFilter,infoFilter].forEach(el=>el.addEventListener('change',render));
+search.addEventListener('input',()=>{page=1;render();});
+[priceFilter,priceSort,sssFilter,ssFilter,splusFilter,infoFilter].forEach(el=>el.addEventListener('change',()=>{page=1;render();}));
 document.getElementById('clearFilters').addEventListener('click',()=>{
- search.value='';
+ search.value='';page=1;
  priceFilter.value='all';priceSort.value='default';
  sssFilter.value='0';ssFilter.value='0';splusFilter.value='0';infoFilter.value='all';
  render();
@@ -49,5 +56,12 @@ document.querySelector('main').addEventListener('click',e=>{
  const btn=e.target.closest('[data-buy]');if(!btn)return;
  toast.textContent='Acc #'+btn.dataset.buy+' — đăng nhập để mua nhé!';
  toast.hidden=false;setTimeout(()=>toast.hidden=true,2600);
+});
+pagination.addEventListener('click',e=>{
+ const btn=e.target.closest('[data-page]');if(!btn||btn.disabled)return;
+ page=btn.dataset.page==='prev'?page-1:btn.dataset.page==='next'?page+1:+btn.dataset.page;
+ page=Math.max(1,page);
+ render();
+ document.querySelector('.filter-bar').scrollIntoView({behavior:'smooth',block:'start'});
 });
 render();
