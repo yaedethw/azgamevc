@@ -227,3 +227,106 @@ header.topbar .avatar{background:rgba(255,255,255,.18)}
 @media(max-width:1180px){header.topbar .topbar-in{gap:12px}header.topbar .nav a{font-size:11.5px;padding:11px 5px}header.topbar .logo-text{font-size:20px}}
 @media(max-width:1020px){header.topbar .nav{display:none}}
 @media(max-width:560px){header.topbar{top:8px;padding:0 10px}header.topbar .topbar-in{min-height:62px;padding:8px 12px;border-radius:18px;gap:10px}header.topbar .logo-badge{font-size:18px;padding:7px 8px}header.topbar .logo-text{font-size:19px}header.topbar .logo-text small{font-size:7px;letter-spacing:1px}header.topbar .guest{padding:5px 10px 5px 5px}header.topbar .avatar{width:32px;height:32px}header.topbar .guest b{font-size:13px}header.topbar .guest small{font-size:11px}}
+
+/* Trang con phông nền Vàng Kim giống trang chủ (Alice chốt 25/12/2026) */
+body.vang-kim{--line:rgba(245,197,66,.28)}
+body.vang-kim .search{background:#2c2210;border-color:rgba(245,197,66,.4);color:#fff4d6}
+body.vang-kim .search input{color:#fff4d6}
+body.vang-kim .search input::placeholder{color:#b99c63}
+body.vang-kim .chip{background:#2c2210;border-color:rgba(245,197,66,.4);color:#fff4d6}
+body.vang-kim .chip:hover{border-color:#f5c542;color:#f5c542}
+body.vang-kim .chip.active{background:linear-gradient(90deg,#f5c542,#ffcf5e);color:#2c1e04;border-color:transparent}
+body.vang-kim .acc-card{background:#2c2210;border:1px solid rgba(245,197,66,.3);box-shadow:0 10px 28px rgba(0,0,0,.4)}
+body.vang-kim .acc-card:hover{box-shadow:0 18px 38px rgba(0,0,0,.55)}
+body.vang-kim .acc-body h3{color:#fff4d6}
+body.vang-kim .price{color:#f5c542}
+body.vang-kim .price s{color:#b99c63}
+body.vang-kim .btn-buy{background:linear-gradient(90deg,#f5c542,#ffcf5e);color:#2c1e04;box-shadow:0 8px 18px rgba(245,197,66,.3)}
+body.vang-kim .btn-buy[disabled]{background:#6b5a33;color:#d6be8c;box-shadow:none}
+body.vang-kim .room-head.rh1,body.vang-kim .room-head.rh2,body.vang-kim .room-head.rh3,body.vang-kim .room-head.rh4,body.vang-kim .room-head.rh-tuimu-1k,body.vang-kim .room-head.rh-reg{background:linear-gradient(120deg,#5a4010,#b47814 58%,#e0a92e);border:1px solid rgba(245,197,66,.45);box-shadow:0 14px 30px rgba(0,0,0,.4)}
+body.vang-kim .acc-banner.b-tuimu-1k{background:linear-gradient(140deg,#8a5f10,#d99a22)}
+body.vang-kim .acc-banner.b-reg{background:linear-gradient(140deg,#5a4010,#a87b1e)}
+body.vang-kim .buy-box{background:#2c2210;border:1px solid rgba(245,197,66,.45);color:#fff4d6}
+body.vang-kim .buy-box p{color:#d6be8c}
+body.vang-kim .buy-price{color:#f5c542}
+body.vang-kim .cred-row{background:#1c1408;border-color:rgba(245,197,66,.35)}
+body.vang-kim .cred-row span{color:#d6be8c}
+body.vang-kim .cred-row button{background:linear-gradient(90deg,#f5c542,#ffcf5e);color:#2c1e04}
+body.vang-kim .btn-confirm{background:linear-gradient(90deg,#f5c542,#ffcf5e);color:#2c1e04}
+body.vang-kim .btn-cancel{background:#3a2c12;color:#fff4d6}
+/* Đăng nhập / đăng ký */
+body.vang-kim .auth-intro h1{color:#fff4d6}
+body.vang-kim .auth-intro h1 span{background:linear-gradient(90deg,#ff8c00,#f5c542);-webkit-background-clip:text;background-clip:text;color:transparent}
+body.vang-kim .auth-benefits>div,body.vang-kim .mini-card{background:#2c2210;border:1px solid rgba(245,197,66,.3);color:#fff4d6;box-shadow:0 10px 26px rgba(0,0,0,.4)}
+body.vang-kim .mini-card{border-top:6px solid #f5c542}
+body.vang-kim .auth-card{background:#2c2210;border-color:rgba(245,197,66,.45);box-shadow:0 24px 60px rgba(0,0,0,.5);color:#fff4d6}
+body.vang-kim .auth-tabs{background:#1c1408}
+body.vang-kim .auth-tab.active{background:linear-gradient(90deg,#f5c542,#ffcf5e);color:#2c1e04;box-shadow:0 8px 18px rgba(245,197,66,.3)}
+body.vang-kim .input-box{background:#1c1408;border-color:rgba(245,197,66,.35)}
+body.vang-kim .input-box:focus-within{border-color:#f5c542;background:#241a0a;box-shadow:0 0 0 4px rgba(245,197,66,.14)}
+body.vang-kim .input-box input{color:#fff4d6}
+body.vang-kim .input-box input::placeholder{color:#b99c63}
+body.vang-kim .check{color:#f3e5c3}
+body.vang-kim .check input{accent-color:#f5c542}
+body.vang-kim .auth-row a,body.vang-kim .terms a,body.vang-kim .auth-switch button{color:#f5c542}
+body.vang-kim .btn-auth{background:linear-gradient(90deg,#f5c542,#ffcf5e);color:#2c1e04;box-shadow:0 12px 24px rgba(245,197,66,.3)}
+body.vang-kim .error{color:#ff9d8a}
+/* Lịch sử giao dịch */
+body.vang-kim .history-head h1{color:#fff4d6}
+body.vang-kim .history-head h1 span{background:linear-gradient(90deg,#ff8c00,#f5c542);-webkit-background-clip:text;background-clip:text;color:transparent}
+body.vang-kim .breadcrumb a:hover{color:#f5c542}
+body.vang-kim .breadcrumb span{color:#b99c63}
+body.vang-kim .stat-card,body.vang-kim .history-card{background:#2c2210;border:1px solid rgba(245,197,66,.3);outline:none;box-shadow:0 10px 28px rgba(0,0,0,.4);color:#fff4d6}
+body.vang-kim .stat-card{border-top:6px solid #f5c542}
+body.vang-kim .stat-ic,body.vang-kim .tx-ic{background:rgba(245,197,66,.14)}
+body.vang-kim .stat-card b,body.vang-kim .s-in b,body.vang-kim .s-out b,body.vang-kim .s-count b{color:#f5c542}
+body.vang-kim .tx-table th{background:#1c1408;color:#d6be8c}
+body.vang-kim .tx-table td{color:#fff4d6}
+body.vang-kim .tx-table tbody tr:hover{background:rgba(245,197,66,.07)}
+body.vang-kim .tx-code{color:#fff4d6}
+body.vang-kim .tx-method,body.vang-kim .tx-balance{color:#f3e5c3}
+body.vang-kim .tx-amount.plus{color:#7ee2a0}
+body.vang-kim .tx-amount.minus{color:#ff9d8a}
+body.vang-kim .badge.ok{background:rgba(34,197,94,.18);color:#7ee2a0}
+body.vang-kim .badge.pending{background:rgba(245,197,66,.18);color:#ffd25a}
+body.vang-kim .badge.fail{background:rgba(230,33,23,.2);color:#ff9d8a}
+body.vang-kim .btn-detail{background:transparent;border-color:rgba(245,197,66,.55);color:#f5c542}
+body.vang-kim .btn-detail:hover{background:rgba(245,197,66,.14)}
+body.vang-kim .pager button{background:#2c2210;border-color:rgba(245,197,66,.4);color:#fff4d6}
+body.vang-kim .pager button.active{background:linear-gradient(90deg,#f5c542,#ffcf5e);color:#2c1e04;border-color:transparent}
+body.vang-kim .modal{background:#2c2210;border:1px solid rgba(245,197,66,.45);color:#fff4d6}
+body.vang-kim .modal-x{background:#1c1408;color:#fff4d6}
+body.vang-kim .cred-box{background:#1c1408;border-color:rgba(245,197,66,.5)}
+/* Nạp tiền */
+body.vang-kim .nap-head h1{color:#fff4d6}
+body.vang-kim .nap-head h1 span{background:linear-gradient(90deg,#ff8c00,#f5c542);-webkit-background-clip:text;background-clip:text;color:transparent}
+body.vang-kim .balance-box{background:linear-gradient(135deg,#3a280a,#8a5f10);border:1px solid rgba(245,197,66,.5);box-shadow:0 16px 36px rgba(0,0,0,.45)}
+body.vang-kim .balance-box b{color:#ffd25a}
+body.vang-kim .nap-card{background:#2c2210;border:1px solid rgba(245,197,66,.3);box-shadow:0 10px 30px rgba(0,0,0,.4);color:#fff4d6}
+body.vang-kim .step{background:linear-gradient(135deg,#f5c542,#ff8c00);color:#2c1e04}
+body.vang-kim .method{background:#1c1408;border-color:rgba(245,197,66,.3)}
+body.vang-kim .method b{color:#fff4d6}
+body.vang-kim .method:hover{border-color:#f5c542}
+body.vang-kim .method.active{border-color:#f5c542;background:rgba(245,197,66,.12);box-shadow:0 10px 24px rgba(245,197,66,.18)}
+body.vang-kim .method .tag{background:linear-gradient(90deg,#f5c542,#ffcf5e);color:#2c1e04}
+body.vang-kim .amount-grid button{background:#1c1408;border-color:rgba(245,197,66,.3);color:#fff4d6}
+body.vang-kim .amount-grid button:hover{border-color:#f5c542}
+body.vang-kim .amount-grid button.active{border-color:#f5c542;background:rgba(245,197,66,.14);color:#ffd25a}
+body.vang-kim .custom-amount{color:#fff4d6}
+body.vang-kim .custom-amount span{background:#1c1408;border-color:rgba(245,197,66,.35)}
+body.vang-kim .custom-amount input{color:#fff4d6}
+body.vang-kim .bonus-line{color:#7ee2a0}
+body.vang-kim .card-fields label{color:#fff4d6}
+body.vang-kim .card-fields input,body.vang-kim .card-fields select{background:#1c1408;border-color:rgba(245,197,66,.35);color:#fff4d6}
+body.vang-kim .card-fields input:focus,body.vang-kim .card-fields select:focus{border-color:#f5c542}
+body.vang-kim .hint.warn{background:rgba(245,197,66,.12);border-color:rgba(245,197,66,.5);color:#ffd25a}
+body.vang-kim .qr-box{border-color:rgba(245,197,66,.5);background:#1c1408}
+body.vang-kim .qr-box span{color:#f5c542}
+body.vang-kim .amount-row b{color:#f5c542}
+body.vang-kim .content-row b{color:#ffd25a}
+body.vang-kim .copy{background:rgba(245,197,66,.16);color:#ffd25a}
+body.vang-kim .copy:hover{background:rgba(245,197,66,.28)}
+/* Trang admin nạp acc / cộng tiền */
+body.vang-kim .admin-box{background:#2c2210;border:1px solid rgba(245,197,66,.4);box-shadow:0 14px 36px rgba(0,0,0,.45);color:#fff4d6}
+body.vang-kim .admin-box textarea,body.vang-kim .admin-box input{background:#1c1408;border:1px solid rgba(245,197,66,.35);color:#fff4d6}
+body.vang-kim .admin-box button,body.vang-kim .file-label{background:linear-gradient(90deg,#f5c542,#ffcf5e);color:#2c1e04}
