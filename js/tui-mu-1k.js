@@ -32,7 +32,7 @@ function render(){
  const list=TUI_MU.filter(a=>!q||(a.id+' '+a.title+' '+a.meta).toLowerCase().includes(q));
  grid.innerHTML=list.slice(0,shown).map(card).join('');
  const remain=TUI_MU.filter(a=>!isSold(a.id)).length;
- count.textContent='Còn '+remain+' túi';
+ if(count)count.textContent='Còn '+remain+' túi';
  empty.hidden=list.length>0;
  if(moreBtn){moreBtn.hidden=list.length<=shown;
   moreBtn.textContent='XEM THÊM TÚI ('+Math.min(shown,list.length)+'/'+list.length+')';}
