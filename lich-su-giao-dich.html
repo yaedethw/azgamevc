@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lịch Sử Giao Dịch — AZGAMEVC</title>
+<meta name="description" content="Lịch sử giao dịch AZGAMEVC — nạp tiền, mua acc, hoàn tiền, số dư tài khoản.">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/history.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="logo" href="index.html"><span class="logo-badge">AZ</span><span class="logo-text">AZGAME<em>VC</em><small>SHOP ACC GIÁ RẺ · GIAO TỰ ĐỘNG</small></span></a>
+    <nav class="nav">
+      <a href="index.html"><i>🏠</i>TRANG CHỦ</a>
+      <a href="lich-su-giao-dich.html"><i>🎮</i>LỊCH SỬ MUA</a>
+      <a href="index.html#dich-vu"><i>🧩</i>DỊCH VỤ KHÁC</a>
+      <a href="#"><i>👤</i>HỒ SƠ</a>
+      <a href="index.html#nap-tien"><i>💳</i>NẠP TIỀN</a>
+      <a class="active" href="lich-su-giao-dich.html"><i>💲</i>DÒNG TIỀN</a>
+      <a href="#"><i>📰</i>TIN TỨC</a>
+    </nav>
+    <div class="guest"><span class="avatar">👤</span><span><b>Khách</b><small>0 đ</small></span></div>
+  </div>
+</header>
+
+<main class="wrap history-page">
+  <p class="breadcrumb"><a href="index.html">Trang chủ</a> <span>›</span> Lịch sử giao dịch</p>
+  <div class="history-head">
+    <div>
+      <p class="eyebrow">💲 DÒNG TIỀN TÀI KHOẢN</p>
+      <h1>LỊCH SỬ <span>GIAO DỊCH</span></h1>
+      <p class="history-sub">Theo dõi nạp tiền, mua acc và hoàn tiền của bạn — cập nhật tự động sau mỗi giao dịch.</p>
+    </div>
+    <a class="btn-red" href="index.html#nap-tien">+ NẠP TIỀN NGAY</a>
+  </div>
+
+  <section class="stat-grid">
+    <article class="stat-card s-balance"><span class="stat-ic">👛</span><div><small>SỐ DƯ HIỆN TẠI</small><b id="statBalance">0đ</b><p>Sẵn sàng mua acc</p></div></article>
+    <article class="stat-card s-in"><span class="stat-ic">⬇️</span><div><small>TỔNG ĐÃ NẠP</small><b id="statIn">0đ</b><p>Thẻ cào · Chuyển khoản · Ví</p></div></article>
+    <article class="stat-card s-out"><span class="stat-ic">🛒</span><div><small>TỔNG ĐÃ CHI</small><b id="statOut">0đ</b><p>Mua acc · Túi mù · Dịch vụ</p></div></article>
+    <article class="stat-card s-count"><span class="stat-ic">🧾</span><div><small>TỔNG GIAO DỊCH</small><b id="statCount">0</b><p id="statCountSub">giao dịch thành công</p></div></article>
+  </section>
+
+  <section class="history-card">
+    <div class="history-toolbar">
+      <div class="chips" id="typeChips">
+        <button class="chip active" data-type="all">Tất cả</button>
+        <button class="chip" data-type="nap">💳 Nạp tiền</button>
+        <button class="chip" data-type="mua">🎮 Mua acc</button>
+        <button class="chip" data-type="hoan">↩️ Hoàn tiền</button>
+      </div>
+      <label class="search history-search">🔍<input id="searchInput" type="search" placeholder="Tìm theo mã GD, nội dung..."></label>
+    </div>
+
+    <div class="table-wrap">
+      <table class="tx-table">
+        <thead><tr>
+          <th>MÃ GIAO DỊCH</th><th>THỜI GIAN</th><th>NỘI DUNG</th><th>PHƯƠNG THỨC</th>
+          <th class="num">SỐ TIỀN</th><th class="num">SỐ DƯ SAU GD</th><th>TRẠNG THÁI</th><th></th>
+        </tr></thead>
+        <tbody id="txBody"></tbody>
+      </table>
+      <div class="empty-state" id="emptyState" hidden>
+        <span>🧾</span><b>Chưa có giao dịch nào</b>
+        <p>Nạp tiền hoặc mua acc đầu tiên, lịch sử sẽ hiện ở đây nhé.</p>
+        <a class="btn-red" href="index.html#acc">XEM ACC NGAY</a>
+      </div>
+    </div>
+    <div class="history-foot">
+      <p id="txSummary"></p>
+      <div class="pager" id="pager"></div>
+    </div>
+  </section>
+
+  <section class="services history-services">
+    <div><span>⚡</span><b>Cộng tiền tự động</b><small>Nạp xong số dư cập nhật ngay 24/7</small></div>
+    <div><span>🛡️</span><b>Minh bạch dòng tiền</b><small>Mọi giao dịch đều có mã tra cứu</small></div>
+    <div><span>↩️</span><b>Hoàn tiền bảo hành</b><small>Acc lỗi được hoàn về số dư</small></div>
+    <div><span>🎧</span><b>Khiếu nại giao dịch</b><small>Nhắn Zalo kèm mã GD, xử lý nhanh</small></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div><b class="foot-logo">AZGAME<em>VC</em></b><p>Shop acc game giá rẻ, giao tự động, bảo hành uy tín.</p></div>
+    <div><b>Danh mục</b><a href="index.html#danh-muc">Acc Rank</a><a href="index.html#acc">Túi Mù</a><a href="index.html#acc">Acc Kẹp Skin</a></div>
+    <div><b>Hỗ trợ</b><a href="#">Hướng dẫn mua acc</a><a href="index.html#nap-tien">Hướng dẫn nạp tiền</a><a href="#">Chính sách bảo hành</a></div>
+    <div><b>Liên hệ</b><p>Zalo hỗ trợ 24/7<br>AZGAMEVC</p></div>
+  </div>
+  <p class="copy">© 2026 AZGAMEVC</p>
+</footer>
+
+<a class="zalo" href="#" aria-label="Chat Zalo">Zalo</a>
+
+<div class="modal-backdrop" id="txModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal-x" id="modalClose" aria-label="Đóng">✕</button>
+    <p class="eyebrow">🧾 CHI TIẾT GIAO DỊCH</p>
+    <h2 id="modalTitle"></h2>
+    <div id="modalBody"></div>
+    <button class="btn-red modal-btn" id="modalOk">ĐÃ HIỂU</button>
+  </div>
+</div>
+<div class="toast" id="toast" hidden></div>
+<script src="js/history.js"></script>
+</body>
+</html>
