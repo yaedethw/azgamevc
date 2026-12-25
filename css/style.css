@@ -105,3 +105,20 @@ footer{background:#171d38;color:#c9d1ec;margin-top:20px}
 .cat-banner.b-tuimu b,.acc-banner.b-tuimu b{text-shadow:0 2px 8px rgba(0,0,0,.85),0 2px 0 rgba(0,0,0,.35)}
 .acc-banner.b-tuimu{padding-bottom:13px}
 .room-head.rh-tuimu{background:linear-gradient(90deg,rgba(8,18,38,.82) 0%,rgba(8,18,38,.55) 52%,rgba(8,18,38,.08) 100%),url("../images/bia-tui-mu.jpg") center 30%/cover no-repeat;min-height:132px}
+
+/* Modal mua túi mù / hiện tài khoản mật khẩu */
+.buy-modal{position:fixed;inset:0;background:rgba(15,10,40,.62);display:flex;align-items:center;justify-content:center;z-index:90;padding:16px}
+.buy-modal[hidden]{display:none}
+.buy-box{background:#fff;border-radius:20px;max-width:440px;width:100%;padding:26px;box-shadow:0 24px 60px rgba(0,0,0,.35);text-align:center}
+.buy-box h3{margin:0 0 8px;font-size:22px}
+.buy-box p{color:#555;margin:6px 0}
+.buy-price{font-size:30px;font-weight:800;color:#e11d48;margin:10px 0}
+.cred-row{display:flex;gap:8px;align-items:center;background:#f4f4fb;border:1px solid #e3e3f2;border-radius:12px;padding:10px 12px;margin:10px 0;text-align:left}
+.cred-row span{color:#666;font-size:13px;min-width:74px}
+.cred-row b{flex:1;word-break:break-all;font-size:16px}
+.cred-row button{border:0;background:#4f46e5;color:#fff;border-radius:8px;padding:7px 12px;cursor:pointer;font-weight:700}
+.buy-actions{display:flex;gap:10px;margin-top:18px}
+.buy-actions button{flex:1;border:0;border-radius:12px;padding:13px;font-size:16px;font-weight:800;cursor:pointer}
+.btn-confirm{background:linear-gradient(90deg,#f97316,#e11d48);color:#fff}
+.btn-cancel{background:#eee;color:#333}
+.btn-buy[disabled]{background:#bbb;cursor:not-allowed;box-shadow:none}
