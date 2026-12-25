@@ -1,7 +1,5 @@
-// Túi Mù 49k ở trang riêng tui-mu.html (js/tui-mu.js)
+// Túi Mù 49k ở tui-mu.html · 89 Acc Rank ở acc-rank.html (mục riêng)
 const ACCS=[
- {id:'AZ001',cat:'rank',emoji:'⚔️',banner:'ACC RANK CAO THỦ',cls:'b1',title:'Acc Rank Cao Thủ - 98 Tướng',meta:'Rank: Cao Thủ 32 sao · Skin: 145<br>Trắng thông tin · Bảo hành 100%',price:499000,old:799000},
- {id:'AZ005',cat:'rank',emoji:'🏆',banner:'ACC THÁCH ĐẤU',cls:'b3',title:'Acc Thách Đấu - Full Tướng',meta:'Rank: Thách Đấu · Skin: 260<br>Trắng thông tin · Bảo hành 100%',price:1299000,old:1999000},
  {id:'AZ003',cat:'log',emoji:'🛡️',banner:'LOG NHIỀU SKIN',cls:'b3',title:'Log 112 Tướng - 210 Skin',meta:'Rank: Tinh Anh · Ngọc 90<br>Trắng thông tin · Bảo hành 100%',price:349000,old:599000},
  {id:'AZ007',cat:'log',emoji:'🔥',banner:'LOG SIÊU PHẨM',cls:'b1',title:'Log 105 Tướng - 178 Skin',meta:'Rank: Cao Thủ · Ngọc 90<br>Trắng thông tin · Bảo hành 100%',price:429000,old:699000},
  {id:'AZ004',cat:'kep',emoji:'💎',banner:'ACC KẸP SKIN',cls:'b4',title:'Acc Reg Kẹp 86 Skin Giá Rẻ',meta:'Rank: Kim Cương · Skin SS x4<br>Trắng thông tin · Giao tự động',price:149000,old:299000},
@@ -47,6 +45,7 @@ document.querySelectorAll('[data-room]').forEach(b=>b.addEventListener('click',e
 document.querySelectorAll('.cat-card[data-cat]').forEach(cardEl=>cardEl.addEventListener('click',e=>{
  if(e.target.closest('a'))return;
  if(cardEl.dataset.cat==='tuimu'){location.href='tui-mu.html';return;}
+ if(cardEl.dataset.cat==='rank'){location.href='acc-rank.html';return;}
  showRoom(cardEl.dataset.cat);
  history.replaceState(null,'','#room-'+cardEl.dataset.cat);
 }));
@@ -57,4 +56,4 @@ document.querySelector('main').addEventListener('click',e=>{
  toast.hidden=false;setTimeout(()=>toast.hidden=true,2600);
 });
 const hashCat=location.hash.replace('#room-','');
-if(['rank','log','kep'].includes(hashCat))showRoom(hashCat,false);else render();
+if(['log','kep'].includes(hashCat))showRoom(hashCat,false);else render();
