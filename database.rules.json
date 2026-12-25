@@ -49,6 +49,14 @@
           ".write": "auth != null && (auth.token.email === 'trhuyvan270809@gmail.com' || (auth.uid === $uid && !data.exists()))"
         }
       }
+    },
+    "serviceRequests": {
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || auth.token.email === 'trhuyvan270809@gmail.com')",
+        "$req": {
+          ".write": "auth != null && (auth.token.email === 'trhuyvan270809@gmail.com' || (auth.uid === $uid && !data.exists()))"
+        }
+      }
     }
   }
 }
