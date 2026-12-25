@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Acc Log Vip Nhiều Tướng Nhiều Skin — AZGAMEVC</title>
 <meta name="description" content="89 acc log vip nhiều tướng, nhiều skin tại AZGAMEVC — trắng thông tin, bảo hành 100%, giao tự động 24/7.">
-<link rel="stylesheet" href="css/style.css?v=34">
+<link rel="stylesheet" href="css/style.css?v=36">
 </head>
 <body class="vang-kim">
 <header class="topbar">
@@ -37,6 +37,58 @@
       <button class="chip" data-rank="Kim Cương">💎 Kim Cương</button>
     </div>
   </div>
+  <div class="filter-bar" aria-label="Lọc acc">
+    <label>💰 Giá tiền
+      <select id="priceFilter">
+        <option value="all">Tất cả giá</option>
+        <option value="0-500000">Dưới 500.000đ</option>
+        <option value="500000-800000">500.000đ – 800.000đ</option>
+        <option value="800000-1000000">800.000đ – 1.000.000đ</option>
+        <option value="1000000-999999999">Trên 1.000.000đ</option>
+      </select>
+    </label>
+    <label>↕️ Sắp xếp giá
+      <select id="priceSort">
+        <option value="default">Mặc định</option>
+        <option value="asc">Giá thấp → cao</option>
+        <option value="desc">Giá cao → thấp</option>
+      </select>
+    </label>
+    <label>🟣 Skin SSS
+      <select id="sssFilter">
+        <option value="0">Tất cả SSS</option>
+        <option value="1">Có SSS (≥1)</option>
+        <option value="2">SSS ≥2</option>
+        <option value="3">SSS ≥3</option>
+        <option value="5">SSS ≥5</option>
+      </select>
+    </label>
+    <label>🔴 Skin SS
+      <select id="ssFilter">
+        <option value="0">Tất cả SS</option>
+        <option value="5">SS ≥5</option>
+        <option value="10">SS ≥10</option>
+        <option value="15">SS ≥15</option>
+      </select>
+    </label>
+    <label>🔵 Skin S+
+      <select id="splusFilter">
+        <option value="0">Tất cả S+</option>
+        <option value="15">S+ ≥15</option>
+        <option value="20">S+ ≥20</option>
+        <option value="30">S+ ≥30</option>
+      </select>
+    </label>
+    <label>📋 Thông tin
+      <select id="infoFilter">
+        <option value="all">Đẹp + xấu</option>
+        <option value="dep">✨ Thông tin đẹp</option>
+        <option value="xau">⚠️ Thông tin xấu</option>
+      </select>
+    </label>
+    <button class="chip" id="clearFilters" type="button">✕ Xóa lọc</button>
+    <span class="filter-count" id="filterCount"></span>
+  </div>
 
   <section class="room" id="room-rank">
     <div class="acc-grid" id="rankGrid"></div>
@@ -64,6 +116,6 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script src="js/firebase.js?v=35"></script>
-<script src="js/acc-rank.js?v=12"></script>
+<script src="js/acc-rank.js?v=13"></script>
 </body>
 </html>
