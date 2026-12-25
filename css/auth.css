@@ -1,0 +1,44 @@
+.auth-wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:54px;align-items:center;padding-top:52px;padding-bottom:64px}
+.auth-intro h1{font-size:54px;line-height:1.08;font-weight:900;margin:12px 0}
+.auth-intro h1 span{background:linear-gradient(90deg,var(--red),var(--orange),var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent}
+.auth-intro>p{color:var(--muted);font-size:17px;line-height:1.65;max-width:560px}
+.auth-benefits{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px;max-width:620px}
+.auth-benefits>div{background:#fff;border-radius:16px;padding:18px;box-shadow:0 8px 24px rgba(20,30,80,.06)}
+.auth-benefits span{font-size:30px;display:block;margin-bottom:7px}
+.auth-benefits b{display:block;margin-bottom:4px}
+.auth-benefits small{color:var(--muted);line-height:1.45}
+.auth-art{position:relative;height:150px;margin-top:18px}
+.mini-card{position:absolute;width:170px;padding:18px;text-align:center;background:#fff;border-radius:18px;box-shadow:0 14px 32px rgba(20,30,80,.14);font-size:38px;border-top:6px solid var(--red)}
+.mini-card b{display:block;font-size:16px;margin-top:6px}
+.mc1{left:0;top:28px;transform:rotate(-6deg)}
+.mc2{left:190px;top:0;z-index:2;border-top-color:var(--orange);transform:scale(1.06)}
+.mc3{left:380px;top:28px;transform:rotate(6deg);border-top-color:var(--purple)}
+.auth-card{background:#fff;border-radius:26px;padding:14px 34px 26px;box-shadow:0 24px 60px rgba(20,30,80,.14);border:1.5px solid #f0d9ff}
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;background:#f3f6fb;border-radius:999px;padding:5px;margin:8px 0 28px}
+.auth-tab{border:0;background:transparent;padding:14px;border-radius:999px;font-weight:900;letter-spacing:.6px;cursor:pointer;color:var(--muted);font-size:15px}
+.auth-tab.active{background:linear-gradient(90deg,var(--red),var(--orange));color:#fff;box-shadow:0 8px 18px rgba(230,33,23,.3)}
+.auth-card h2{font-size:28px;font-weight:900}
+.auth-sub{color:var(--muted);margin:7px 0 24px}
+.field{display:block;margin-bottom:16px}
+.field>span{display:block;font-weight:800;font-size:14.5px;margin-bottom:8px}
+.input-box{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:14px;padding:0 14px;background:#fbfcff;transition:.15s}
+.input-box:focus-within{border-color:var(--orange);background:#fff;box-shadow:0 0 0 4px rgba(255,122,0,.12)}
+.input-box i{font-style:normal}
+.input-box input{border:0;outline:0;background:none;flex:1;min-width:0;padding:15px 0;font-size:15.5px;color:var(--ink)}
+.eye{border:0;background:none;cursor:pointer;font-size:17px;padding:6px}
+.error{display:block;color:var(--red);font-size:13px;font-weight:700;margin-top:6px;min-height:0}
+.error:empty{display:none}
+.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.auth-row{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:4px 0 22px;font-size:14.5px}
+.auth-row a{color:var(--red);font-weight:800}
+.check{display:flex;align-items:center;gap:8px;cursor:pointer;color:#333a55}
+.check input{width:18px;height:18px;accent-color:var(--red);flex:none}
+.terms{align-items:flex-start;line-height:1.5;font-size:14.5px;margin:2px 0 6px}
+.terms a{color:var(--red);font-weight:800}
+.btn-auth{width:100%;border:0;cursor:pointer;background:linear-gradient(90deg,var(--red),var(--orange));color:#fff;font-weight:900;letter-spacing:1px;font-size:16px;padding:16px;border-radius:999px;box-shadow:0 12px 24px rgba(230,33,23,.32);margin-top:8px}
+.btn-auth:hover{filter:brightness(1.06)}
+.auth-switch{text-align:center;color:var(--muted);margin-top:18px}
+.auth-switch button{border:0;background:none;color:var(--red);font-weight:900;cursor:pointer;font-size:15px}
+.auth-secure{text-align:center;color:var(--muted);font-size:13.5px;border-top:1px solid var(--line);padding-top:18px;margin-top:24px}
+@media(max-width:1020px){.auth-wrap{grid-template-columns:1fr;gap:34px}.auth-art{display:none}}
+@media(max-width:560px){.auth-wrap{padding-top:30px}.auth-intro h1{font-size:38px}.auth-benefits,.field-grid{grid-template-columns:1fr}.auth-card{padding:12px 20px 22px}.auth-row{align-items:flex-start;flex-direction:column}}
