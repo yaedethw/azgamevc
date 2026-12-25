@@ -140,3 +140,51 @@ footer{background:#171d38;color:#c9d1ec;margin-top:20px}
 .cat-banner.b-reg b{font-size:21px}
 .room-head.rh-reg{background:linear-gradient(120deg,#00b4db,#7b2ff7 58%,#e62117)}
 .acc-banner.b-reg{justify-content:center;padding:14px 12px}
+
+/* Sảnh Vàng Kim (demo 03 Alice chốt) — chỉ trang chủ */
+body.vang-kim{--ink:#fff4d6;--muted:#d6be8c;background:linear-gradient(140deg,#1c1408 0%,#2e2009 55%,#3a280a 100%);color:var(--ink);min-height:100vh}
+.vang-kim .topbar{background:rgba(44,34,16,.96);box-shadow:0 2px 18px rgba(0,0,0,.45);border-bottom:1px solid rgba(245,197,66,.35)}
+.vang-kim .logo-badge{background:linear-gradient(135deg,#f5c542,#ff8c00);color:#2c1e04;box-shadow:0 6px 16px rgba(245,197,66,.35)}
+.vang-kim .logo-text{color:#fff4d6}
+.vang-kim .logo-text em{color:#f5c542}
+.vang-kim .logo-text small{color:#d6be8c}
+.vang-kim .nav a{color:#f3e5c3}
+.vang-kim .nav a:hover,.vang-kim .nav a.active{color:#f5c542;background:rgba(245,197,66,.14)}
+.vang-kim .guest{background:linear-gradient(90deg,#ff8c00,#f5c542);border-color:transparent;color:#2c1e04}
+.vang-kim .guest small{color:#5a3c00}
+.vang-kim .avatar{background:rgba(255,255,255,.35)}
+.vang-kim .eyebrow{color:#f5c542}
+.vang-kim .hero h1{color:#fff4d6}
+.vang-kim .hero h1 span{background:linear-gradient(90deg,#ff8c00,#f5c542);-webkit-background-clip:text;background-clip:text;color:transparent}
+.vang-kim .hero-text>p{color:#d6be8c}
+.vang-kim .btn-red{background:linear-gradient(90deg,#f5c542,#ffcf5e);color:#2c1e04;box-shadow:0 10px 24px rgba(245,197,66,.35)}
+.vang-kim .btn-ghost{background:transparent;border-color:#f5c542;color:#fff4d6}
+.vang-kim .hero-stats b{color:#fff4d6}
+.vang-kim .hero-stats small{color:#d6be8c}
+.vang-kim .burst{background:radial-gradient(circle,rgba(245,197,66,.5) 0,rgba(255,140,0,.22) 45%,transparent 70%)}
+.vang-kim .hero-card{background:linear-gradient(140deg,#b47814,#f5c542);color:#fff8e6;border-top-color:#ff8c00;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.vang-kim .hero-card small{color:#fff0c8}
+.vang-kim .hc2{background:linear-gradient(140deg,#c88c1e,#ffd25a);border-top-color:#f5c542}
+.vang-kim .hc3{background:linear-gradient(140deg,#5a4010,#be8c32);border-top-color:#f5c542}
+.vang-kim .section-title{color:#fff4d6}
+.vang-kim .section-title span{color:#f5c542}
+.vang-kim .section-title::after{background:linear-gradient(90deg,#ff8c00,#f5c542)}
+.vang-kim .cat-card{background:#2c2210;outline:1.5px solid rgba(245,197,66,.4);box-shadow:0 10px 28px rgba(0,0,0,.4)}
+.vang-kim .cat-card:hover{box-shadow:0 18px 38px rgba(0,0,0,.55)}
+.vang-kim .cat-card h3{color:#fff4d6}
+.vang-kim .cat-card p{color:#d6be8c}
+.vang-kim .cat-card p b{color:#f5c542}
+.vang-kim .b1{background:linear-gradient(140deg,#b47814,#f5c542)}
+.vang-kim .b-tuimu-1k{background:linear-gradient(140deg,#c88c1e,#ffd25a)}
+.vang-kim .b-reg{background:linear-gradient(140deg,#5a4010,#be8c32)}
+.vang-kim .btn-view{background:linear-gradient(90deg,#f5c542,#ffcf5e);color:#2c1e04;box-shadow:0 8px 18px rgba(245,197,66,.35)}
+.vang-kim .services>div{background:#2c2210;box-shadow:0 10px 26px rgba(0,0,0,.4);border:1px solid rgba(245,197,66,.25)}
+.vang-kim .services b{color:#fff4d6}
+.vang-kim .services small{color:#d6be8c}
+.vang-kim footer{background:#140e04;color:#d6be8c;border-top:1px solid rgba(245,197,66,.35)}
+.vang-kim .foot-logo{color:#fff4d6}
+.vang-kim .foot-logo em{color:#f5c542}
+.vang-kim .foot b{color:#fff4d6}
+.vang-kim .foot a,.vang-kim .foot p{color:#d6be8c}
+.vang-kim .copy{border-top-color:rgba(245,197,66,.25)}
+.vang-kim .toast{background:#2c2210;border:1px solid rgba(245,197,66,.5);color:#fff4d6}
