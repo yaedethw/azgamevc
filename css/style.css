@@ -201,3 +201,24 @@ body.vang-kim{--ink:#fff4d6;--muted:#d6be8c;background:linear-gradient(140deg,#1
 .cat-banner.b-logvip{background:linear-gradient(180deg,rgba(8,12,34,0) 40%,rgba(8,12,34,.78) 100%),url("../images/bia-acc-log-vip.jpg") center 22%/cover no-repeat;justify-content:flex-end;padding:14px 12px 16px}
 .cat-banner.b-logvip::before{content:none}
 .cat-banner.b-logvip b{text-shadow:0 2px 8px rgba(0,0,0,.85),0 2px 0 rgba(0,0,0,.35)}
+
+/* Thanh trên mẫu 4: kính mờ vàng (Alice chốt 25/12/2026) — mọi trang có thanh trên */
+header.topbar{top:12px;padding:0 18px;background:transparent;box-shadow:none;border-bottom:0}
+header.topbar .topbar-in{gap:18px;min-height:74px;padding:10px 18px;border-radius:24px;background:linear-gradient(180deg,rgba(255,240,200,.22),rgba(255,240,200,.07) 55%,rgba(255,190,60,.10)),rgba(52,38,14,.66);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);border:1.5px solid rgba(255,220,140,.72);box-shadow:0 18px 40px rgba(28,18,4,.35),inset 0 1px 0 rgba(255,255,255,.28)}
+header.topbar .logo{gap:11px}
+header.topbar .logo-badge{background:rgba(255,240,200,.18);border:1px solid rgba(255,220,140,.55);color:#f5b921;transform:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+header.topbar .logo-text{color:#fff4d6;font-size:23px}
+header.topbar .logo-text em{color:#f5b921}
+header.topbar .logo-text small{color:#d6be8c}
+header.topbar .nav{gap:2px;flex-wrap:nowrap}
+header.topbar .nav a{position:relative;font-size:12.5px;padding:12px 8px;border-radius:10px;color:#fff4d6}
+header.topbar .nav a i{margin-right:5px}
+header.topbar .nav a:hover{color:#f5c542;background:rgba(255,240,200,.14)}
+header.topbar .nav a.active{color:#f5b921;background:transparent}
+header.topbar .nav a.active::after{content:"";position:absolute;left:8px;right:8px;bottom:4px;height:3px;border-radius:99px;background:#f5b921}
+header.topbar .guest{background:rgba(255,240,200,.16);border:1px solid rgba(255,220,140,.45);color:#fff4d6;box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+header.topbar .guest small{color:#f5b921}
+header.topbar .avatar{background:rgba(255,255,255,.18)}
+@media(max-width:1180px){header.topbar .topbar-in{gap:12px}header.topbar .nav a{font-size:11.5px;padding:11px 5px}header.topbar .logo-text{font-size:20px}}
+@media(max-width:1020px){header.topbar .nav{display:none}}
+@media(max-width:560px){header.topbar{top:8px;padding:0 10px}header.topbar .topbar-in{min-height:62px;padding:8px 12px;border-radius:18px;gap:10px}header.topbar .logo-badge{font-size:18px;padding:7px 8px}header.topbar .logo-text{font-size:19px}header.topbar .logo-text small{font-size:7px;letter-spacing:1px}header.topbar .guest{padding:5px 10px 5px 5px}header.topbar .avatar{width:32px;height:32px}header.topbar .guest b{font-size:13px}header.topbar .guest small{font-size:11px}}
