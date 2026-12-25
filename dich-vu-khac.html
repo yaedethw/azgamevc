@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Dịch Vụ Khác: Chung Sức, Cày Thuê, Buff Độ Hot — AZGAMEVC</title>
 <meta name="description" content="Dịch vụ Liên Quân tại AZGAMEVC: chung sức nhập mã nhận quà, cày thuê rank/tướng, buff độ hot hồ sơ — uy tín, nhanh, hỗ trợ 24/7.">
-<link rel="stylesheet" href="css/style.css?v=29">
+<link rel="stylesheet" href="css/style.css?v=30">
 </head>
 <body class="vang-kim">
 <header class="topbar">
@@ -58,14 +58,14 @@
     <article class="svc-card" id="buff-hot">
       <div class="svc-banner svc-b3"><span class="svc-emoji">🔥</span><b>BUFF ĐỘ HOT</b><small>TĂNG HOT HỒ SƠ</small></div>
       <div class="svc-body">
-        <p>Buff độ hot cho hồ sơ Liên Quân, hồ sơ nổi bật, nhiều lượt thích hơn.</p>
+        <p>Buff độ hot cho hồ sơ Liên Quân — <b>1.000đ được 3.000 độ hot</b>, điền tên tài khoản là hệ thống tự tính tiền.</p>
         <ul class="svc-packs">
-          <li><span>Buff 100 độ hot</span><b>Liên hệ báo giá</b></li>
-          <li><span>Buff 500 độ hot</span><b>Liên hệ báo giá</b></li>
-          <li><span>Buff 1.000 độ hot</span><b>Liên hệ báo giá</b></li>
-          <li><span>Buff theo yêu cầu</span><b>Liên hệ báo giá</b></li>
+          <li><span>Buff 3.000 độ hot</span><b>1.000đ</b></li>
+          <li><span>Buff 15.000 độ hot</span><b>5.000đ</b></li>
+          <li><span>Buff 30.000 độ hot</span><b>10.000đ</b></li>
+          <li><span>Buff 150.000 độ hot</span><b>50.000đ</b></li>
         </ul>
-        <button class="btn-view svc-order" data-service="Buff độ hot" data-target="">ĐẶT DỊCH VỤ</button>
+        <button class="btn-view svc-order" data-service="Buff độ hot" data-target="dat-buff-hot">ĐẶT DỊCH VỤ</button>
       </div>
     </article>
   </section>
@@ -117,6 +117,25 @@
     <textarea class="svc-copy" id="ctCopy" rows="8" readonly hidden></textarea>
   </section>
 
+  <section class="svc-form-box" id="dat-buff-hot" hidden>
+    <h3>🔥 BUFF ĐỘ HOT — 1.000Đ / 3.000 ĐỘ HOT</h3>
+    <p>Chỉ 2 phần: chọn số độ hot muốn buff, điền tên tài khoản rồi ấn GỬI YÊU CẦU. Hệ thống tự tính tiền: 3.000 độ hot = 1.000đ.</p>
+    <label class="svc-step">Phần 1: Chọn số độ hot muốn buff
+      <input id="bhHot" type="number" min="3000" step="3000" placeholder="Ví dụ: 30000 độ hot">
+    </label>
+    <div class="svc-choose svc-choose-4" id="bhChoose">
+      <button type="button" data-hot="3000">3.000 độ · 1k</button>
+      <button type="button" data-hot="15000">15.000 độ · 5k</button>
+      <button type="button" data-hot="30000">30.000 độ · 10k</button>
+      <button type="button" data-hot="150000">150.000 độ · 50k</button>
+    </div>
+    <p class="ct-price" id="bhPrice">Tổng tiền: nhập số độ hot để xem giá (3.000 độ = 1.000đ)</p>
+    <label class="svc-step">Phần 2: Điền tên tài khoản<input id="bhAccount" type="text" autocomplete="off" placeholder="Tên tài khoản / tên trong game của bạn"></label>
+    <button class="btn-view svc-submit" id="bhSubmit">GỬI YÊU CẦU BUFF ĐỘ HOT</button>
+    <p class="svc-msg" id="bhMsg" hidden></p>
+    <textarea class="svc-copy" id="bhCopy" rows="6" readonly hidden></textarea>
+  </section>
+
   <section class="services">
     <div><span>⚡</span><b>Làm nhanh</b><small>Nhận yêu cầu là admin xử lý ngay</small></div>
     <div><span>🛡️</span><b>An toàn acc</b><small>Không đổi thông tin, bảo mật tuyệt đối</small></div>
@@ -141,6 +160,6 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script src="js/firebase.js"></script>
-<script src="js/dich-vu-khac.js?v=5"></script>
+<script src="js/dich-vu-khac.js?v=6"></script>
 </body>
 </html>
