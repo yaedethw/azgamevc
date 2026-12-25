@@ -1,0 +1,43 @@
+// Admin nạp acc túi mù: vlcmregvip001..100, mật khẩu 8 số ngẫu nhiên.
+// Chỉ tài khoản admin mới ghi được (Firebase Rules chặn phía server).
+const ADMIN_EMAIL='trhuyvan270809@gmail.com';
+const state=document.getElementById('adminState'),btn=document.getElementById('btnImport'),
+ msg=document.getElementById('importMsg'),list=document.getElementById('credList'),
+ dl=document.getElementById('btnDownload');
+function randPass(){
+ const a=new Uint32Array(1);crypto.getRandomValues(a);
+ return String(10000000+(a[0]%90000000));
+}
+azAuth.onAuthStateChanged(user=>{
+ if(!user){state.innerHTML='Chưa đăng nhập. <a href="dang-nhap.html">Đăng nhập admin</a> rồi quay lại trang này.';btn.disabled=true;return;}
+ if(user.email!==ADMIN_EMAIL){state.textContent='Tài khoản '+user.email+' không phải admin, không nạp được.';btn.disabled=true;return;}
+ state.textContent='✅ Đã đăng nhập admin: '+user.email;btn.disabled=false;
+});
+btn.onclick=async()=>{
+ btn.disabled=true;btn.textContent='ĐANG NẠP...';msg.textContent='';
+ try{
+  const status=(await azDb.ref('tuiMuStatus').once('value')).val()||{};
+  const updates={},rows=[];let added=0,skipped=0;
+  for(let i=1;i<=100;i++){
+   const n=String(i).padStart(3,'0'),bag='TM'+n;
+   if(status[bag]){skipped++;continue;}
+   const account='vlcmregvip'+n,password=randPass();
+   updates['tuiMuSecrets/'+bag]={account,password};
+   updates['tuiMuStatus/'+bag]={sold:false};
+   rows.push(bag+' | '+account+' | '+password);added++;
+  }
+  if(added)await azDb.ref().update(updates);
+  list.value=rows.join('\n');
+  msg.textContent='✅ Đã nạp '+added+' acc vào túi mù'+(skipped?', bỏ qua '+skipped+' túi đã có acc/đã bán':'')+'. Tải danh sách về lưu lại nhé!';
+  dl.hidden=!rows.length;
+ }catch(err){
+  console.error(err);
+  msg.textContent='⚠️ Nạp chưa được: kiểm tra đã dán Rules mới trong Firebase chưa nhé.';
+ }
+ btn.disabled=false;btn.textContent='NẠP 100 ACC VÀO TÚI MÙ';
+};
+dl.onclick=()=>{
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([list.value],{type:'text/plain'}));
+ a.download='azgamevc-tui-mu-tk-mk.txt';a.click();URL.revokeObjectURL(a.href);
+};
