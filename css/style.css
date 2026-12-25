@@ -124,5 +124,5 @@ footer{background:#171d38;color:#c9d1ec;margin-top:20px}
 .btn-buy[disabled]{background:#bbb;cursor:not-allowed;box-shadow:none}
 
 /* Bìa acc rank: ảnh ghép skin riêng từng acc */
-.acc-banner.rank-cover{height:auto;aspect-ratio:20/11;padding:0;background:#3556b8}
+.acc-banner.rank-cover{height:auto;aspect-ratio:1080/472;padding:0;background:#3556b8}
 .acc-banner.rank-cover img{width:100%;height:100%;object-fit:cover;display:block}
