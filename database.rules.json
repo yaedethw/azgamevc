@@ -51,6 +51,7 @@
       }
     },
     "serviceRequests": {
+      ".read": "auth != null && auth.token.email === 'trhuyvan270809@gmail.com'",
       "$uid": {
         ".read": "auth != null && (auth.uid === $uid || auth.token.email === 'trhuyvan270809@gmail.com')",
         "$req": {
