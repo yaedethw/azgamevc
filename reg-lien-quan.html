@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Reg Billow Thiên Tướng Độ Ách 399k — AZGAMEVC</title>
 <meta name="description" content="100 acc Reg Billow Thiên Tướng Độ Ách giá 399.000đ tại AZGAMEVC — trắng thông tin, giao tự động 24/7, bảo hành uy tín.">
-<link rel="stylesheet" href="css/style.css?v=34">
+<link rel="stylesheet" href="css/style.css?v=36">
 </head>
 <body class="vang-kim">
 <header class="topbar">
@@ -35,9 +35,56 @@
       <a class="chip active" href="reg-lien-quan.html">🎮 Reg Liên Quân</a>
     </div>
   </div>
+  <div class="filter-bar" aria-label="Lọc acc Reg">
+    <label>💰 Giá tiền
+      <select id="priceFilter">
+        <option value="all">Tất cả giá</option>
+        <option value="0-500000">Dưới 500.000đ</option>
+        <option value="500000-800000">500.000đ – 800.000đ</option>
+        <option value="800000-1000000">800.000đ – 1.000.000đ</option>
+        <option value="1000000-999999999">Trên 1.000.000đ</option>
+      </select>
+    </label>
+    <label>↕️ Sắp xếp giá
+      <select id="priceSort">
+        <option value="default">Mặc định</option>
+        <option value="asc">Giá thấp → cao</option>
+        <option value="desc">Giá cao → thấp</option>
+      </select>
+    </label>
+    <label>🟣 Skin SSS
+      <select id="sssFilter">
+        <option value="0">Tất cả SSS</option>
+        <option value="1">Có SSS (≥1)</option>
+        <option value="2">SSS ≥2</option>
+      </select>
+    </label>
+    <label>🔴 Skin SS
+      <select id="ssFilter">
+        <option value="0">Tất cả SS</option>
+        <option value="2">SS ≥2</option>
+        <option value="4">SS ≥4</option>
+      </select>
+    </label>
+    <label>🔵 Skin S+
+      <select id="splusFilter">
+        <option value="0">Tất cả S+</option>
+        <option value="8">S+ ≥8</option>
+        <option value="12">S+ ≥12</option>
+      </select>
+    </label>
+    <label>📋 Thông tin
+      <select id="infoFilter">
+        <option value="all">Đẹp + xấu</option>
+        <option value="dep">✨ Thông tin đẹp</option>
+        <option value="xau">⚠️ Thông tin xấu</option>
+      </select>
+    </label>
+    <button class="chip" id="clearFilters" type="button">✕ Xóa lọc</button>
+    <span class="filter-count" id="filterCount"></span>
+  </div>
 
   <section class="room" id="room-reg">
-    <div class="room-head rh-reg"><span class="room-emoji">🎮</span><div><h3>PHÒNG REG - BILLOW THIÊN TƯỚNG ĐỘ ÁCH</h3><p>100 acc Reg Billow Thiên Tướng Độ Ách · 399.000đ/acc · trắng thông tin, giao tự động</p></div><span class="room-count" id="regCount">Còn 100 acc</span></div>
     <div class="acc-grid" id="regGrid"></div>
   </section>
   <p class="empty" id="emptyMsg" hidden>Không tìm thấy acc nào, thử từ khóa khác nhé.</p>
@@ -63,6 +110,6 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script src="js/firebase.js?v=35"></script>
-<script src="js/reg-lien-quan.js?v=14"></script>
+<script src="js/reg-lien-quan.js?v=15"></script>
 </body>
 </html>
