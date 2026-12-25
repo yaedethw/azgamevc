@@ -1,9 +1,9 @@
-// Trang riêng Túi Mù 1K: 100 túi 1.000đ K001–K100, tỉ lệ SS-SSS cao.
+// Trang riêng Túi Mù 1K: 1000 túi 1.000đ K001–K1000, tỉ lệ SS-SSS cao.
 // Mua: đăng nhập -> trừ 1.000đ khỏi số dư -> hiện tài khoản/mật khẩu của túi.
 // Tài khoản thật nằm trong Firebase tuiMu1kSecrets (admin nạp ở nap-tui-mu-1k.html),
 // trạng thái còn/đã bán ở tuiMu1kStatus. Chưa nạp acc thì không bán, không trừ tiền.
 const PRICE=1000;
-const TUI_MU=Array.from({length:100},(_,i)=>{
+const TUI_MU=Array.from({length:1000},(_,i)=>{
  const n=String(i+1).padStart(3,'0');
  return {id:'K'+n,banner:'🎁 TÚI MÙ 1.000Đ<br>SS-SSS CAO',cls:'b-tuimu-1k',
   title:'Túi Mù 1K SS-SSS #'+n,
@@ -12,7 +12,7 @@ const TUI_MU=Array.from({length:100},(_,i)=>{
 });
 const grid=document.getElementById('tuiMuGrid'),empty=document.getElementById('emptyMsg'),
  search=document.getElementById('searchInput'),toast=document.getElementById('toast'),
- count=document.getElementById('tuiMuCount'),modal=document.getElementById('buyModal'),
+ count=document.getElementById('tuiMuCount'),moreBtn=document.getElementById('moreBtn'),modal=document.getElementById('buyModal'),
  modalBody=document.getElementById('buyModalBody');
 const fmt=n=>n.toLocaleString('vi-VN')+'đ';
 let stock=null; // null = chưa tải xong / chưa nạp acc
@@ -26,13 +26,16 @@ function card(a){
   <div class="acc-foot"><span class="price"><s>${fmt(a.old)}</s>${fmt(a.price)}</span>
   <button class="btn-buy" data-buy="${a.id}" ${sold?'disabled':''}>${sold?'ĐÃ BÁN':'MUA NGAY'}</button></div></div></article>`;
 }
+let shown=120;
 function render(){
  const q=search.value.trim().toLowerCase();
  const list=TUI_MU.filter(a=>!q||(a.id+' '+a.title+' '+a.meta).toLowerCase().includes(q));
- grid.innerHTML=list.map(card).join('');
+ grid.innerHTML=list.slice(0,shown).map(card).join('');
  const remain=TUI_MU.filter(a=>!isSold(a.id)).length;
  count.textContent='Còn '+remain+' túi';
  empty.hidden=list.length>0;
+ if(moreBtn){moreBtn.hidden=list.length<=shown;
+  moreBtn.textContent='XEM THÊM TÚI ('+Math.min(shown,list.length)+'/'+list.length+')';}
 }
 function showToast(msg){
  toast.textContent=msg;toast.hidden=false;
@@ -41,7 +44,8 @@ function showToast(msg){
 function openModal(html){modalBody.innerHTML=html;modal.hidden=false;}
 function closeModal(){modal.hidden=true;}
 modal.addEventListener('click',e=>{if(e.target===modal||e.target.closest('[data-close]'))closeModal();});
-search.addEventListener('input',render);
+search.addEventListener('input',()=>{shown=120;render();});
+if(moreBtn)moreBtn.addEventListener('click',()=>{shown+=240;render();});
 
 async function buy(id){
  const user=window.azUser;
