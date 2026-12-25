@@ -196,3 +196,8 @@ body.vang-kim{--ink:#fff4d6;--muted:#d6be8c;background:linear-gradient(140deg,#1
 @media(max-width:1020px){.vang-kim .hero-art{max-width:660px;width:100%;margin:0 auto}}
 @media(max-width:560px){.vang-kim .hero-art{height:auto}.vang-kim .hero-vom{max-width:100%}}
 @media(prefers-reduced-motion:reduce){.vang-kim .hero-vom{animation:none}}
+
+/* Bìa Acc Log Vip: ảnh Alice gửi 25/12/2026 */
+.cat-banner.b-logvip{background:linear-gradient(180deg,rgba(8,12,34,0) 40%,rgba(8,12,34,.78) 100%),url("../images/bia-acc-log-vip.jpg") center 22%/cover no-repeat;justify-content:flex-end;padding:14px 12px 16px}
+.cat-banner.b-logvip::before{content:none}
+.cat-banner.b-logvip b{text-shadow:0 2px 8px rgba(0,0,0,.85),0 2px 0 rgba(0,0,0,.35)}
