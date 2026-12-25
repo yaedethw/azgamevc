@@ -45,6 +45,7 @@ document.querySelectorAll('[data-room]').forEach(b=>b.addEventListener('click',e
 document.querySelectorAll('.cat-card[data-cat]').forEach(cardEl=>cardEl.addEventListener('click',e=>{
  if(e.target.closest('a'))return;
  if(cardEl.dataset.cat==='tuimu'){location.href='tui-mu.html';return;}
+ if(cardEl.dataset.cat==='tuimu1k'){location.href='tui-mu-1k.html';return;}
  if(cardEl.dataset.cat==='rank'){location.href='acc-rank.html';return;}
  showRoom(cardEl.dataset.cat);
  history.replaceState(null,'','#room-'+cardEl.dataset.cat);
