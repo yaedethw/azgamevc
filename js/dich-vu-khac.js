@@ -18,7 +18,8 @@
   });
   document.querySelectorAll('.svc-order').forEach(function (b) {
     b.addEventListener('click', function () {
-      document.getElementById('dat-dich-vu').scrollIntoView({ behavior: 'smooth' });
+      var target = b.dataset.target || 'dat-dich-vu';
+      document.getElementById(target).scrollIntoView({ behavior: 'smooth' });
     });
   });
 
@@ -61,6 +62,85 @@
     }).finally(function () {
       btn.disabled = false;
       btn.textContent = 'GỬI YÊU CẦU';
+    });
+  });
+})();
+
+// Cày thuê AZGAMEVC: form 4 phần — rank hiện tại, số sao, tài khoản, mật khẩu.
+// Giá/sao: dưới Cao Thủ 5.000đ, Cao Thủ 10.000đ, Chiến Thần trở lên 20.000đ.
+(function () {
+  var rankSel = document.getElementById('ctRank');
+  if (!rankSel) return;
+  var starsInp = document.getElementById('ctStars');
+  var priceBox = document.getElementById('ctPrice');
+  var msg = document.getElementById('ctMsg');
+  var copyBox = document.getElementById('ctCopy');
+
+  function fmt(n) { return n.toLocaleString('vi-VN') + 'đ'; }
+  function pricePerStar() {
+    var opt = rankSel.options[rankSel.selectedIndex];
+    return opt && opt.dataset.price ? parseInt(opt.dataset.price, 10) : 0;
+  }
+  function stars() { return parseInt(starsInp.value, 10) || 0; }
+  function updatePrice() {
+    var p = pricePerStar(), s = stars();
+    priceBox.textContent = (p && s > 0)
+      ? 'Tổng tiền: ' + s + ' sao × ' + fmt(p) + ' = ' + fmt(p * s)
+      : 'Tổng tiền: chọn rank + số sao để xem giá';
+  }
+  rankSel.addEventListener('change', updatePrice);
+  starsInp.addEventListener('input', updatePrice);
+  updatePrice();
+
+  function showMsg(text, ok) {
+    msg.hidden = false;
+    msg.textContent = text;
+    msg.className = 'svc-msg' + (ok ? ' ok' : ' err');
+  }
+
+  document.getElementById('ctSubmit').addEventListener('click', function () {
+    var rank = rankSel.value;
+    var s = stars();
+    var target = document.getElementById('ctTarget').value.trim();
+    var account = document.getElementById('ctAccount').value.trim();
+    var password = document.getElementById('ctPassword').value;
+    if (!rank) { showMsg('Phần 1: bạn chọn mức rank hiện tại nhé.', false); return; }
+    if (!s || s < 1) { showMsg('Phần 2: bạn chọn số sao cần cày nhé.', false); return; }
+    if (!account) { showMsg('Phần 3: bạn điền tài khoản game nhé.', false); return; }
+    if (!password) { showMsg('Phần 4: bạn điền mật khẩu game nhé.', false); return; }
+
+    var per = pricePerStar(), total = per * s;
+    var text = 'CÀY THUÊ AZGAMEVC\nRank hiện tại: ' + rank + '\nSố sao cần cày: ' + s +
+      (target ? '\nRank muốn lên: ' + target : '') +
+      '\nGiá: ' + fmt(per) + '/sao — Tổng: ' + fmt(total) +
+      '\nTài khoản: ' + account + '\nMật khẩu: ' + password;
+
+    function fallback(why) {
+      copyBox.hidden = false;
+      copyBox.value = text;
+      copyBox.select();
+      showMsg(why + ' Bạn copy nội dung dưới đây gửi Zalo cho admin nhé.', false);
+    }
+
+    var user = window.azUser;
+    if (!user) { fallback('Bạn chưa đăng nhập nên yêu cầu chưa gửi lên hệ thống được.'); return; }
+    var btn = this;
+    btn.disabled = true;
+    btn.textContent = 'ĐANG GỬI...';
+    azDb.ref('serviceRequests/' + user.uid).push({
+      service: 'Cày thuê', currentRank: rank, stars: s, targetRank: target,
+      pricePerStar: per, totalPrice: total,
+      gameAccount: account, gamePassword: password,
+      username: (window.azProfile && window.azProfile.username) || user.email || '',
+      status: 'pending', createdAt: Date.now()
+    }).then(function () {
+      copyBox.hidden = true;
+      showMsg('✅ Đã gửi yêu cầu cày thuê ' + s + ' sao (' + fmt(total) + ') rồi! Admin cày cho bạn sớm nhất.', true);
+    }).catch(function () {
+      fallback('Hệ thống chưa nhận được yêu cầu (kiểm tra đã dán Rules mới trong Firebase chưa).');
+    }).finally(function () {
+      btn.disabled = false;
+      btn.textContent = 'GỬI YÊU CẦU CÀY THUÊ';
     });
   });
 })();
