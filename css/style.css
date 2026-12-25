@@ -396,3 +396,7 @@ body.vang-kim .admin-box button,body.vang-kim .file-label{background:linear-grad
 /* Form buff độ hot: 1k = 3000 độ (25/12/2026) */
 .svc-choose-4{grid-template-columns:repeat(4,1fr);margin-top:12px}
 @media(max-width:560px){.svc-choose-4{grid-template-columns:repeat(2,1fr)}}
+
+/* Bìa 100 acc Reg Billow Thiên Tướng Độ Ách: ảnh Alice gửi 25/12/2026 */
+.acc-banner.b-reg-billow,body.vang-kim .acc-banner.b-reg-billow{background:linear-gradient(180deg,rgba(40,24,4,0) 42%,rgba(40,24,4,.78) 100%),url("../images/bia-reg-billow.jpg") center 38%/cover no-repeat;justify-content:flex-end;padding:14px 12px 15px}
+.acc-banner.b-reg-billow b{font-size:16px;letter-spacing:.4px;text-shadow:0 2px 8px rgba(0,0,0,.9),0 2px 0 rgba(0,0,0,.4)}
