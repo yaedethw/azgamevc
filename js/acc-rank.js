@@ -37,8 +37,7 @@ const ACCS=Array.from({length:89},(_,i)=>{
  };
 });
 const grid=document.getElementById('rankGrid'),empty=document.getElementById('emptyMsg'),
- search=document.getElementById('searchInput'),toast=document.getElementById('toast'),
- count=document.getElementById('rankCount');
+ search=document.getElementById('searchInput'),toast=document.getElementById('toast');
 const fmt=n=>n.toLocaleString('vi-VN')+'đ';
 let activeRank='all';
 function render(){
@@ -50,7 +49,6 @@ function render(){
   <div class="acc-body"><h3>#${a.id} · ${a.title}</h3><p class="acc-meta">${a.meta}</p>
   <div class="acc-foot"><span class="price"><s>${fmt(a.old)}</s>${fmt(a.price)}</span>
   <button class="btn-buy" data-buy="${a.id}">MUA NGAY</button></div></div></article>`).join('');
- count.textContent='Còn '+list.length+' acc';
  empty.hidden=list.length>0;
 }
 document.getElementById('rankChips').addEventListener('click',e=>{
