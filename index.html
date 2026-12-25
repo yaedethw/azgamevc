@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AZGAMEVC — Shop Acc Game Giá Rẻ, Giao Tự Động</title>
 <meta name="description" content="AZGAMEVC — shop acc Liên Quân, Free Fire, Roblox, PUBG giá rẻ, giao nick tự động, bảo hành uy tín.">
-<link rel="stylesheet" href="css/style.css?v=3">
+<link rel="stylesheet" href="css/style.css?v=4">
 </head>
 <body>
 <header class="topbar">
@@ -46,19 +46,19 @@
   <section class="cat-grid" id="danh-muc">
     <article class="cat-card" data-cat="rank">
       <div class="cat-banner b1"><span class="cat-emoji">⚔️</span><b>ACC RANK<br>NHIỀU TƯỚNG</b></div>
-      <h3>ACC RANK - NHIỀU TƯỚNG</h3><p>Còn <b>55</b></p><a class="btn-view" href="#room-rank">XEM TẤT CẢ</a>
+      <h3>ACC RANK - NHIỀU TƯỚNG</h3><p>Còn <b>55</b></p><a class="btn-view" href="#room-rank" data-room="rank">XEM TẤT CẢ</a>
     </article>
     <article class="cat-card" data-cat="tuimu">
       <div class="cat-banner b2"><span class="cat-emoji">🎁</span><b>TÚI MÙ VỀ BÙA<br>NHÂN PHẨM</b><small>TRẮNG THÔNG TIN</small></div>
-      <h3>TÚI MÙ GTS SIÊU PHẨM</h3><p>Còn <b>100</b></p><a class="btn-view" href="#room-tuimu">XEM TẤT CẢ</a>
+      <h3>TÚI MÙ GTS SIÊU PHẨM</h3><p>Còn <b>100</b></p><a class="btn-view" href="#room-tuimu" data-room="tuimu">XEM TẤT CẢ</a>
     </article>
     <article class="cat-card" data-cat="log">
       <div class="cat-banner b3"><span class="cat-emoji">🛡️</span><b>LOG NHIỀU TƯỚNG<br>NHIỀU SKIN</b></div>
-      <h3>LOG NHIỀU TƯỚNG - NHIỀU SKIN</h3><p>Còn <b>362</b></p><a class="btn-view" href="#room-log">XEM TẤT CẢ</a>
+      <h3>LOG NHIỀU TƯỚNG - NHIỀU SKIN</h3><p>Còn <b>362</b></p><a class="btn-view" href="#room-log" data-room="log">XEM TẤT CẢ</a>
     </article>
     <article class="cat-card" data-cat="kep">
       <div class="cat-banner b4"><span class="cat-emoji">💎</span><b>ACC REG KẸP<br>NHIỀU SKIN GIÁ RẺ</b></div>
-      <h3>ACC KẸP NHIỀU SKIN</h3><p>Còn <b>683</b></p><a class="btn-view" href="#room-kep">XEM TẤT CẢ</a>
+      <h3>ACC KẸP NHIỀU SKIN</h3><p>Còn <b>683</b></p><a class="btn-view" href="#room-kep" data-room="kep">XEM TẤT CẢ</a>
     </article>
   </section>
 
@@ -66,10 +66,11 @@
   <div class="toolbar" id="acc">
     <label class="search">🔍<input id="searchInput" type="search" placeholder="Tìm acc theo mã, rank, skin..."></label>
     <div class="chips">
-      <a class="chip" href="#room-rank">⚔️ Acc Rank</a>
-      <a class="chip" href="#room-tuimu">🎁 Túi Mù 49k</a>
-      <a class="chip" href="#room-log">🛡️ Log</a>
-      <a class="chip" href="#room-kep">💎 Acc Kẹp</a>
+      <a class="chip active" href="#acc" data-room="all">Tất cả</a>
+      <a class="chip" href="#room-rank" data-room="rank">⚔️ Acc Rank</a>
+      <a class="chip" href="#room-tuimu" data-room="tuimu">🎁 Túi Mù 49k</a>
+      <a class="chip" href="#room-log" data-room="log">🛡️ Log</a>
+      <a class="chip" href="#room-kep" data-room="kep">💎 Acc Kẹp</a>
     </div>
   </div>
 
@@ -118,6 +119,6 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script src="js/firebase.js"></script>
-<script src="js/main.js?v=3"></script>
+<script src="js/main.js?v=4"></script>
 </body>
 </html>
