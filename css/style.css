@@ -392,3 +392,7 @@ body.vang-kim .admin-box button,body.vang-kim .file-label{background:linear-grad
 .svc-form-box select:focus{border-color:#f5c542;box-shadow:0 0 0 4px rgba(245,197,66,.14)}
 .ct-price{margin-top:16px;background:rgba(245,197,66,.12);border:1.5px dashed rgba(245,197,66,.55);border-radius:12px;padding:14px 16px;color:#ffd968;font-weight:900;font-size:17px;text-align:center}
 .ct-note{margin-top:12px;color:#d6be8c;font-size:14px;line-height:1.6;text-align:center}
+
+/* Form buff độ hot: 1k = 3000 độ (25/12/2026) */
+.svc-choose-4{grid-template-columns:repeat(4,1fr);margin-top:12px}
+@media(max-width:560px){.svc-choose-4{grid-template-columns:repeat(2,1fr)}}
