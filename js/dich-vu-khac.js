@@ -1,6 +1,6 @@
-// Dịch vụ khác AZGAMEVC: chung sức, cày thuê, buff độ hot.
-// Gửi yêu cầu vào Firebase serviceRequests/<uid> (cần đăng nhập + Rules mới).
-// Chưa đăng nhập / Rules chưa publish thì hiện nội dung để copy gửi Zalo cho admin.
+// Chung sức AZGAMEVC: form 3 phần — chọn 1 rương/full rương, điền tên, điền mã.
+// Gửi vào Firebase serviceRequests/<uid> (cần đăng nhập + Rules).
+// Chưa đăng nhập / Rules chưa publish thì hiện nội dung để copy gửi Zalo.
 (function () {
   var selected = '';
   var chooseBox = document.getElementById('svcChoose');
@@ -18,13 +18,9 @@
   });
   document.querySelectorAll('.svc-order').forEach(function (b) {
     b.addEventListener('click', function () {
-      pick(b.dataset.service);
       document.getElementById('dat-dich-vu').scrollIntoView({ behavior: 'smooth' });
     });
   });
-  // Mở thẳng từ trang chủ: dich-vu-khac.html#chung-suc / #cay-thue / #buff-hot
-  var byHash = { '#chung-suc': 'Chung sức', '#cay-thue': 'Cày thuê', '#buff-hot': 'Buff độ hot' };
-  if (byHash[location.hash]) pick(byHash[location.hash]);
 
   function showMsg(text, ok) {
     msg.hidden = false;
@@ -34,14 +30,12 @@
 
   document.getElementById('svcSubmit').addEventListener('click', function () {
     var name = document.getElementById('svcName').value.trim();
-    var detail = document.getElementById('svcDetail').value.trim();
-    var contact = document.getElementById('svcContact').value.trim();
-    var note = document.getElementById('svcNote').value.trim();
-    if (!selected) { showMsg('Bạn chọn 1 dịch vụ trước nhé: Chung sức, Cày thuê hoặc Buff độ hot.', false); return; }
-    if (!name || !detail || !contact) { showMsg('Bạn điền đủ tên trong game/UID, yêu cầu và liên hệ nhé.', false); return; }
+    var code = document.getElementById('svcCode').value.trim();
+    if (!selected) { showMsg('Phần 1: bạn chọn 1 rương hoặc full rương trước nhé.', false); return; }
+    if (!name) { showMsg('Phần 2: bạn điền tên trong game nhé.', false); return; }
+    if (!code) { showMsg('Phần 3: bạn điền mã chung sức nhé.', false); return; }
 
-    var text = 'ĐẶT DỊCH VỤ AZGAMEVC\nDịch vụ: ' + selected + '\nTên game/UID: ' + name +
-      '\nYêu cầu: ' + detail + '\nLiên hệ: ' + contact + (note ? '\nGhi chú: ' + note : '');
+    var text = 'CHUNG SỨC AZGAMEVC\nGói: ' + selected + '\nTên: ' + name + '\nMã: ' + code;
 
     function fallback(why) {
       copyBox.hidden = false;
@@ -56,12 +50,12 @@
     btn.disabled = true;
     btn.textContent = 'ĐANG GỬI...';
     azDb.ref('serviceRequests/' + user.uid).push({
-      service: selected, gameName: name, detail: detail, contact: contact, note: note,
+      service: selected, gameName: name, code: code,
       username: (window.azProfile && window.azProfile.username) || user.email || '',
       status: 'pending', createdAt: Date.now()
     }).then(function () {
       copyBox.hidden = true;
-      showMsg('✅ Đã gửi yêu cầu ' + selected + ' rồi! Admin sẽ liên hệ báo giá cho bạn sớm nhất.', true);
+      showMsg('✅ Đã gửi yêu cầu ' + selected + ' rồi! Admin làm cho bạn sớm nhất.', true);
     }).catch(function () {
       fallback('Hệ thống chưa nhận được yêu cầu (kiểm tra đã dán Rules mới trong Firebase chưa).');
     }).finally(function () {
