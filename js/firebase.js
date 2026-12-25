@@ -19,7 +19,7 @@ function azRenderGuest(user, profile) {
     const name = el.querySelector('b');
     const bal = el.querySelector('small');
     if (user) {
-      name.textContent = (profile && profile.username) || user.displayName || user.email;
+      name.textContent = (profile && (profile.displayName || profile.username)) || user.displayName || user.email;
       bal.textContent = ((profile && profile.balance) || 0).toLocaleString('vi-VN') + ' đ';
       el.title = 'Đã đăng nhập — bấm để đăng xuất';
     } else {
@@ -64,7 +64,7 @@ function azLogoutKeydown(e) {
 function azOpenLogoutPopup() {
   if (azLogoutOverlay || !window.azUser) return;
   azLogoutLastFocus = document.activeElement;
-  const username = (window.azProfile && window.azProfile.username) || window.azUser.displayName || window.azUser.email || 'bạn';
+  const username = (window.azProfile && (window.azProfile.displayName || window.azProfile.username)) || window.azUser.displayName || window.azUser.email || 'bạn';
   const overlay = document.createElement('div');
   overlay.className = 'az-logout-overlay';
   overlay.innerHTML = `
