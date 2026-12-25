@@ -385,3 +385,9 @@ body.vang-kim .admin-box button,body.vang-kim .file-label{background:linear-grad
 .svc-choose-2{grid-template-columns:repeat(2,1fr);margin-top:8px}
 .svc-step{font-size:17px}
 @media(max-width:560px){.svc-choose-2{grid-template-columns:repeat(2,1fr)}}
+
+/* Form cày thuê 4 phần (25/12/2026) */
+.svc-form-box select{width:100%;margin-top:7px;background:#1c1408;border:1.5px solid rgba(245,197,66,.35);border-radius:12px;padding:14px 16px;color:#fff4d6;font-size:16px;font-family:inherit;outline:none}
+.svc-form-box select:focus{border-color:#f5c542;box-shadow:0 0 0 4px rgba(245,197,66,.14)}
+.ct-price{margin-top:16px;background:rgba(245,197,66,.12);border:1.5px dashed rgba(245,197,66,.55);border-radius:12px;padding:14px 16px;color:#ffd968;font-weight:900;font-size:17px;text-align:center}
+.ct-note{margin-top:12px;color:#d6be8c;font-size:14px;line-height:1.6;text-align:center}
