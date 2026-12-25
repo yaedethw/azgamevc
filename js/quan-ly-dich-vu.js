@@ -17,7 +17,7 @@
     return 'chung-suc';
   }
   function icon(t) { return t === 'cay-thue' ? '⚔️' : (t === 'buff-hot' ? '🔥' : '🎁'); }
-  function statusLabel(s) { return { pending: '⏳ Chờ xử lý', doing: '🔧 Đang làm', done: '✅ Đã xong', cancelled: '❌ Đã hủy' }[s] || s; }
+  function statusLabel(s) { return { received: '📩 Nhận thông tin', pending: '⏳ Chờ xử lý', doing: '🔧 Đang hoàn thành', done: '✅ Hoàn thành', cancelled: '❌ Đã hủy' }[s] || s; }
   function showMsg(t, ok) { msg.hidden = false; msg.textContent = t; msg.className = 'adm-msg ' + (ok ? 'ok' : 'err'); }
 
   function detailRows(r) {
@@ -38,17 +38,18 @@
   function render() {
     var q = document.getElementById('admSearch').value.trim().toLowerCase();
     var st = document.getElementById('admStatus').value;
-    var counts = { total: all.length, pending: 0, doing: 0, done: 0, cancelled: 0, money: 0 };
+    var counts = { total: all.length, received: 0, pending: 0, doing: 0, done: 0, cancelled: 0, money: 0 };
     all.forEach(function (r) {
       if (counts[r.status] != null) counts[r.status]++;
       if (r.status === 'done') counts.money += Number(r.totalPrice) || 0;
     });
     stats.innerHTML =
       '<div class="adm-stat"><small>Tổng yêu cầu</small><b>' + counts.total + '</b></div>' +
+      '<div class="adm-stat"><small>📩 Nhận thông tin</small><b>' + counts.received + '</b></div>' +
       '<div class="adm-stat"><small>⏳ Chờ xử lý</small><b>' + counts.pending + '</b></div>' +
-      '<div class="adm-stat"><small>🔧 Đang làm</small><b>' + counts.doing + '</b></div>' +
-      '<div class="adm-stat"><small>✅ Đã xong</small><b>' + counts.done + '</b></div>' +
-      '<div class="adm-stat"><small>💰 Tiền đã xong</small><b>' + fmt(counts.money) + '</b></div>';
+      '<div class="adm-stat"><small>🔧 Đang hoàn thành</small><b>' + counts.doing + '</b></div>' +
+      '<div class="adm-stat"><small>✅ Hoàn thành</small><b>' + counts.done + '</b></div>' +
+      '<div class="adm-stat"><small>💰 Tiền hoàn thành</small><b>' + fmt(counts.money) + '</b></div>';
 
     var rows = all.filter(function (r) {
       if (typeFilter && typeOf(r) !== typeFilter) return false;
@@ -74,10 +75,11 @@
         (r.gamePassword ? '<button data-act="show-pass">👁️ Hiện mật khẩu</button><button data-act="copy-pass">📋 Copy mật khẩu</button>' : '') +
         '<input class="req-note" placeholder="Ghi chú admin..." value="' + esc(r.adminNote || '') + '">' +
         '<button data-act="note">💾 Lưu ghi chú</button>' +
-        (r.status !== 'doing' ? '<button data-act="doing">🔧 Đang làm</button>' : '') +
-        (r.status !== 'done' ? '<button class="primary" data-act="done">✅ Đã xong</button>' : '') +
+        (r.status !== 'received' ? '<button data-act="received">📩 Nhận thông tin</button>' : '') +
+        (r.status !== 'pending' ? '<button data-act="pending">⏳ Chờ xử lý</button>' : '') +
+        (r.status !== 'doing' ? '<button data-act="doing">🔧 Đang hoàn thành</button>' : '') +
+        (r.status !== 'done' ? '<button class="primary" data-act="done">✅ Hoàn thành</button>' : '') +
         (r.status !== 'cancelled' ? '<button data-act="cancelled">❌ Hủy</button>' : '') +
-        (r.status !== 'pending' ? '<button data-act="pending">⏳ Chờ lại</button>' : '') +
         '<button class="danger" data-act="delete">🗑️ Xóa</button>' +
         '</div></article>';
     }).join('');
@@ -146,7 +148,7 @@
         Object.keys(data[uid] || {}).forEach(function (id) {
           var r = data[uid][id] || {};
           r._uid = uid; r._id = id;
-          if (!r.status) r.status = 'pending';
+          if (!r.status) r.status = 'received';
           all.push(r);
         });
       });
