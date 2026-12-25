@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Dịch Vụ Khác: Chung Sức, Cày Thuê, Buff Độ Hot — AZGAMEVC</title>
 <meta name="description" content="Dịch vụ Liên Quân tại AZGAMEVC: chung sức nhập mã nhận quà, cày thuê rank/tướng, buff độ hot hồ sơ — uy tín, nhanh, hỗ trợ 24/7.">
-<link rel="stylesheet" href="css/style.css?v=26">
+<link rel="stylesheet" href="css/style.css?v=27">
 </head>
 <body class="vang-kim">
 <header class="topbar">
@@ -34,10 +34,8 @@
       <div class="svc-body">
         <p>Nhập mã chung sức sự kiện Liên Quân để nhận quà và skin — gửi mã của bạn, admin làm nhanh cho bạn.</p>
         <ul class="svc-packs">
-          <li><span>Nhập mã chung sức nhận quà</span><b>Liên hệ báo giá</b></li>
-          <li><span>Chung sức nhận skin sự kiện</span><b>Liên hệ báo giá</b></li>
-          <li><span>Chung sức full mốc quà</span><b>Liên hệ báo giá</b></li>
-          <li><span>Chung sức theo yêu cầu</span><b>Liên hệ báo giá</b></li>
+          <li><span>Chung sức 1 rương</span><b>Liên hệ báo giá</b></li>
+          <li><span>Chung sức full rương</span><b>Liên hệ báo giá</b></li>
         </ul>
         <button class="btn-view svc-order" data-service="Chung sức">ĐẶT DỊCH VỤ</button>
       </div>
@@ -73,17 +71,15 @@
   </section>
 
   <section class="svc-form-box" id="dat-dich-vu">
-    <h3>📝 ĐẶT DỊCH VỤ</h3>
-    <p>Điền thông tin rồi ấn GỬI YÊU CẦU, admin sẽ liên hệ báo giá. Không điền mật khẩu game vào đây nhé.</p>
-    <div class="svc-choose" id="svcChoose">
-      <button type="button" data-service="Chung sức">🎁 Chung sức</button>
-      <button type="button" data-service="Cày thuê">⚔️ Cày thuê</button>
-      <button type="button" data-service="Buff độ hot">🔥 Buff độ hot</button>
+    <h3>🎁 CHUNG SỨC — NHẬP MÃ NHẬN QUÀ</h3>
+    <p>Chỉ 3 phần: chọn gói, điền tên, điền mã rồi ấn GỬI YÊU CẦU.</p>
+    <label class="svc-step">Phần 1: Chọn gói</label>
+    <div class="svc-choose svc-choose-2" id="svcChoose">
+      <button type="button" data-service="Chung sức 1 rương">🎁 1 rương</button>
+      <button type="button" data-service="Chung sức full rương">🏆 Full rương</button>
     </div>
-    <label>Tên trong game / UID<input id="svcName" type="text" placeholder="Ví dụ: thangvtat hoặc UID của bạn"></label>
-    <label>Yêu cầu của bạn<input id="svcDetail" type="text" placeholder="Ví dụ: mã chung sức của bạn / buff 500 độ hot"></label>
-    <label>Liên hệ (Zalo / Facebook)<input id="svcContact" type="text" placeholder="Số Zalo hoặc link Facebook để admin liên hệ"></label>
-    <label>Ghi chú thêm<textarea id="svcNote" rows="3" placeholder="Quà/skin bạn muốn nhận, thời gian bạn muốn làm..."></textarea></label>
+    <label class="svc-step">Phần 2: Điền tên<input id="svcName" type="text" placeholder="Tên trong game của bạn"></label>
+    <label class="svc-step">Phần 3: Điền mã<input id="svcCode" type="text" placeholder="Mã chung sức của bạn"></label>
     <button class="btn-view svc-submit" id="svcSubmit">GỬI YÊU CẦU</button>
     <p class="svc-msg" id="svcMsg" hidden></p>
     <textarea class="svc-copy" id="svcCopy" rows="6" readonly hidden></textarea>
@@ -113,6 +109,6 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script src="js/firebase.js"></script>
-<script src="js/dich-vu-khac.js?v=1"></script>
+<script src="js/dich-vu-khac.js?v=2"></script>
 </body>
 </html>
